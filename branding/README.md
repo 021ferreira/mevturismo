@@ -1,15 +1,29 @@
 # Manual de Marca — M&V Turismo
 
-Esta pasta reúne os materiais e as diretrizes oficiais da identidade visual da M&V Turismo.
+Esta pasta reúne os arquivos oficiais e as diretrizes da identidade visual da M&V Turismo.
 
-## Conteúdo previsto
+## Logotipos PNG
 
-- Logotipo e variações
+Os arquivos seguem uma nomenclatura padronizada:
+
+| Variação | Arquivos |
+|---|---|
+| Branco | `logow1.png`, `logow2.png`, `logow3.png` |
+| Preto | `logob1.png`, `logob2.png`, `logob3.png` |
+| Normal/colorido | `logo1.png`, `logo2.png`, `logo3.png` |
+
+O número identifica cada versão dentro da respectiva variação.
+
+## Outros materiais
+
+Os arquivos de referência em PDF, EPS e JPG foram mantidos nesta pasta.
+
+## Diretrizes a documentar
+
 - Paleta de cores oficial
 - Tipografia institucional
 - Elementos gráficos e padrões
-- Diretrizes de aplicação
+- Aplicações e área de proteção
 - Usos incorretos da marca
-- Referências visuais e materiais institucionais
 
-> **A definir:** preencher as diretrizes com base nos arquivos oficiais fornecidos pela M&V Turismo. Nenhuma cor, fonte ou regra visual foi presumida nesta versão inicial.
+> As diretrizes visuais serão preenchidas com base nos materiais oficiais, sem presumir cores ou fontes.
