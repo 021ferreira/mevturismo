@@ -37,6 +37,202 @@ if (user) {
   let editingId = null;
   const list = document.querySelector("#admin-trip-list");
 
+  const artButton = document.querySelector("#generate-trip-art");
+  const artPreviews = document.querySelector("#trip-art-previews");
+  const artMessage = document.querySelector("#trip-art-message");
+
+  function loadArtImage(src, crossOrigin = false) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      if (crossOrigin) image.crossOrigin = "anonymous";
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error("Não foi possível carregar a imagem selecionada."));
+      image.src = src;
+    });
+  }
+
+  function drawCover(ctx, image, width, height) {
+    if (!image) {
+      const fallback = ctx.createLinearGradient(0, 0, width, height);
+      fallback.addColorStop(0, "#17677a");
+      fallback.addColorStop(1, "#092a35");
+      ctx.fillStyle = fallback;
+      ctx.fillRect(0, 0, width, height);
+      return;
+    }
+    const scale = Math.max(width / image.width, height / image.height);
+    const sw = width / scale;
+    const sh = height / scale;
+    const sx = (image.width - sw) / 2;
+    const sy = (image.height - sh) / 2;
+    ctx.drawImage(image, sx, sy, sw, sh, 0, 0, width, height);
+  }
+
+  function drawWrapped(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = "";
+    for (const word of words) {
+      const candidate = line ? line + " " + word : word;
+      if (line && ctx.measureText(candidate).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else line = candidate;
+    }
+    if (line) lines.push(line);
+    const visible = lines.slice(0, maxLines);
+    if (lines.length > maxLines) {
+      let last = visible[maxLines - 1];
+      while (last && ctx.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
+      visible[maxLines - 1] = last.trimEnd() + "…";
+    }
+    visible.forEach((item, index) => ctx.fillText(item, x, y + index * lineHeight));
+    return y + visible.length * lineHeight;
+  }
+
+  function drawTripArtwork(canvas, format, cover, logo, details) {
+    const ctx = canvas.getContext("2d");
+    const width = canvas.width;
+    const height = canvas.height;
+    drawCover(ctx, cover, width, height);
+
+    const shade = ctx.createLinearGradient(0, 0, 0, height);
+    shade.addColorStop(0, "rgba(4, 23, 31, .10)");
+    shade.addColorStop(.35, "rgba(4, 23, 31, .10)");
+    shade.addColorStop(.62, "rgba(4, 23, 31, .55)");
+    shade.addColorStop(1, "rgba(4, 23, 31, .94)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, width, height);
+
+    const margin = format === "story" ? 86 : 78;
+    const scale = width / 1080;
+    const topY = format === "story" ? 150 : 112;
+    ctx.textBaseline = "alphabetic";
+
+    ctx.fillStyle = "rgba(255,255,255,.13)";
+    ctx.strokeStyle = "rgba(255,255,255,.34)";
+    ctx.lineWidth = 2;
+    const pillText = "M&V TURISMO  ·  VIAGENS & EXPERIÊNCIAS";
+    ctx.font = "700 23px Figtree, Arial, sans-serif";
+    const pillWidth = ctx.measureText(pillText).width + 48;
+    ctx.beginPath();
+    ctx.roundRect(margin, topY - 48, pillWidth, 64, 32);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.fillText(pillText, margin + 24, topY - 7);
+
+    const contentY = format === "story" ? 1180 : 790;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f0bd59";
+    ctx.font = "800 27px Figtree, Arial, sans-serif";
+    ctx.fillText((details.category || "EXCURSÃO").toUpperCase(), margin, contentY);
+
+    let y = contentY + 76;
+    ctx.fillStyle = "#fff";
+    ctx.font = `800 ${format === "story" ? 82 : 76}px "Bricolage Grotesque", Figtree, Arial, sans-serif`;
+    y = drawWrapped(ctx, details.title || "Sua próxima viagem", margin, y, width - margin * 2, format === "story" ? 94 : 88, 3);
+
+    y += 30;
+    ctx.fillStyle = "#f0bd59";
+    ctx.font = "800 42px Figtree, Arial, sans-serif";
+    y = drawWrapped(ctx, (details.destination || "DESTINO").toUpperCase(), margin, y, width - margin * 2, 52, 2);
+
+    y += 34;
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = "600 30px Figtree, Arial, sans-serif";
+    if (details.date) {
+      y = drawWrapped(ctx, details.date, margin, y, width - margin * 2, 42, 1);
+      y += 18;
+    }
+    if (details.meetingPoint) {
+      ctx.fillStyle = "rgba(255,255,255,.78)";
+      ctx.font = "500 25px Figtree, Arial, sans-serif";
+      y = drawWrapped(ctx, "EMBARQUE: " + details.meetingPoint, margin, y, width - margin * 2, 36, 2);
+    }
+
+    const logoWidth = format === "story" ? 290 : 260;
+    const logoHeight = logo ? logoWidth * (logo.height / logo.width) : 0;
+    const footerY = height - (format === "story" ? 170 : 125);
+    if (logo) ctx.drawImage(logo, margin, footerY - logoHeight, logoWidth, logoHeight);
+    ctx.fillStyle = "rgba(255,255,255,.72)";
+    ctx.font = "600 20px Figtree, Arial, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("RESERVE SUA VAGA", width - margin, footerY - 10);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f0bd59";
+    ctx.fillRect(margin, height - 48, width - margin * 2, 3);
+  }
+
+  function downloadCanvas(canvas, filename) {
+    canvas.toBlob(blob => {
+      if (!blob) {
+        showMessage(artMessage, "Não foi possível exportar a imagem. Tente usar uma foto de capa enviada pelo computador.", "error");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }, "image/png");
+  }
+
+  artButton.addEventListener("click", async () => {
+    artButton.disabled = true;
+    artMessage.hidden = true;
+    try {
+      const selectedFile = field("cover_file").files[0];
+      const coverUrl = field("cover_image_url").value.trim();
+      if (!selectedFile && !coverUrl) {
+        throw new Error("Selecione uma foto de capa ou informe a URL da imagem antes de criar as artes.");
+      }
+      let cover;
+      let objectUrl = null;
+      if (selectedFile) {
+        objectUrl = URL.createObjectURL(selectedFile);
+        cover = await loadArtImage(objectUrl);
+      } else {
+        cover = await loadArtImage(coverUrl, true);
+      }
+
+      const logoPath = location.pathname.includes("/admin/") ? "../branding/logow3.png" : "branding/logow3.png";
+      const logo = await loadArtImage(logoPath);
+      const dateValue = field("departure_at").value;
+      const date = dateValue
+        ? new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "long" }).format(new Date(dateValue))
+        : "";
+      const details = {
+        title: field("title").value.trim(),
+        category: field("category").selectedOptions[0]?.textContent || "Excursão",
+        destination: field("destination").value.trim(),
+        date: date ? date.charAt(0).toUpperCase() + date.slice(1) : "",
+        meetingPoint: field("meeting_point").value.trim()
+      };
+
+      drawTripArtwork(document.querySelector("#trip-art-feed"), "feed", cover, logo, details);
+      drawTripArtwork(document.querySelector("#trip-art-story"), "story", cover, logo, details);
+      artPreviews.hidden = false;
+      showMessage(artMessage, "Artes criadas! Confira as prévias e baixe os arquivos em PNG.", "success");
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      showMessage(artMessage, error.message || "Não foi possível criar as artes.", "error");
+    } finally {
+      artButton.disabled = false;
+    }
+  });
+
+  document.querySelector("#download-trip-art-feed").addEventListener("click", () => {
+    const name = (field("slug").value || field("title").value || "excursao").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+    downloadCanvas(document.querySelector("#trip-art-feed"), name + "-feed.png");
+  });
+  document.querySelector("#download-trip-art-story").addEventListener("click", () => {
+    const name = (field("slug").value || field("title").value || "excursao").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+    downloadCanvas(document.querySelector("#trip-art-story"), name + "-story.png");
+  });
+
+
   async function loadAdminData() {
     const [{data: trips,error: tripError},{data: bookings,error: bookingError}] = await Promise.all([
       supabase.from("trips").select("*,departures(*),trip_images(*)").order("created_at",{ascending:false}),
