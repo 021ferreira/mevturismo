@@ -31,7 +31,7 @@ export async function requireUser() {
 export async function requireAdmin() {
   const user = await requireUser();
   if (!user) return null;
-  if (user.app_metadata?.role !== "admin") {
+  if (!["admin", "super_admin"].includes(user.app_metadata?.role)) {
     document.body.innerHTML = '<main class="account-shell"><section class="account-panel"><h1>Acesso restrito</h1><p>Esta área é exclusiva da equipe administrativa da M&V Turismo.</p><a class="button button-dark" href="../index.html">Voltar ao site</a></section></main>';
     return null;
   }
