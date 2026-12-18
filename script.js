@@ -73,7 +73,7 @@ const applyTheme = theme => {
   themeButton?.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
   if (themeButton) {
     themeButton.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
-    themeButton.querySelector(".theme-label").textContent = dark ? "Modo claro" : "Modo escuro";
+    
   }
 };
 applyTheme(initialTheme);
