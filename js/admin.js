@@ -10,7 +10,7 @@ if (user) {
   async function loadAdminData() {
     const [{data: trips,error: tripError},{data: bookings,error: bookingError}] = await Promise.all([
       supabase.from("trips").select("*,departures(*),trip_images(*)").order("created_at",{ascending:false}),
-      supabase.from("bookings").select("id,seats,status,created_at,profiles(full_name,phone),departures(departure_at,price,trips(title,destination))").order("created_at",{ascending:false})
+      supabase.from("bookings").select("id,seats,status,created_at,profiles!bookings_user_profile_fkey(full_name,phone),departures(departure_at,price,trips(title,destination))").order("created_at",{ascending:false})
     ]);
     if (tripError) showMessage(message,tripError.message,"error");
     list.innerHTML = (trips || []).map(trip => `
@@ -23,7 +23,7 @@ if (user) {
     list.querySelectorAll(".edit-trip").forEach(button => button.addEventListener("click", () => {
       const trip = trips.find(item => item.id === button.dataset.id);
       editingId = trip.id;
-      form.title.value = trip.title;
+      field("title").value = trip.title;
       form.slug.value = trip.slug;
       form.category.value = trip.category;
       form.destination.value = trip.destination;
@@ -66,7 +66,7 @@ if (user) {
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
     const tripPayload = {
-      title:form.title.value.trim(), slug:form.slug.value.trim() || form.title.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
+      title:field("title").value.trim(), slug:form.slug.value.trim() || field("title").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
       category:form.category.value,destination:form.destination.value.trim(),description:form.description.value.trim(),
       duration_label:form.duration_label.value.trim(),cover_image_url:form.cover_image_url.value.trim() || null,
       status:form.status.value,created_by:user.id
