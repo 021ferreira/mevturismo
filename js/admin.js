@@ -149,8 +149,16 @@ if (user) {
     ctx.fillStyle = "rgba(255,255,255,.92)";
     ctx.font = "600 30px Figtree, Arial, sans-serif";
     if (details.date) {
-      y = drawWrapped(ctx, details.date, margin, y, width - margin * 2, 42, 1);
-      y += 18;
+      y = drawWrapped(ctx, "IDA: " + details.date, margin, y, width - margin * 2, 42, 1);
+      y += 14;
+    }
+    if (details.returnDate) {
+      ctx.fillStyle = "#f0bd59";
+      ctx.font = "700 27px Figtree, Arial, sans-serif";
+      y = drawWrapped(ctx, "VOLTA: " + details.returnDate, margin, y, width - margin * 2, 38, 1);
+      y += 16;
+      ctx.fillStyle = "rgba(255,255,255,.78)";
+      ctx.font = "500 25px Figtree, Arial, sans-serif";
     }
     if (details.meetingPoint) {
       ctx.fillStyle = "rgba(255,255,255,.78)";
@@ -203,15 +211,17 @@ if (user) {
 
       const logoPath = location.pathname.includes("/admin/") ? "../branding/logow3.png" : "branding/logow3.png";
       const logo = await loadArtImage(logoPath);
-      const dateValue = field("departure_at").value;
-      const date = dateValue
-        ? new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "long" }).format(new Date(dateValue))
+      const formatTripDate = value => value
+        ? new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(value))
         : "";
+      const date = formatTripDate(field("departure_at").value);
+      const returnDate = formatTripDate(field("return_at").value);
       const details = {
         title: field("title").value.trim(),
         category: field("category").selectedOptions[0]?.textContent || "Excursão",
         destination: field("destination").value.trim(),
         date: date ? date.charAt(0).toUpperCase() + date.slice(1) : "",
+        returnDate: returnDate ? returnDate.charAt(0).toUpperCase() + returnDate.slice(1) : "",
         meetingPoint: field("meeting_point").value.trim()
       };
 
