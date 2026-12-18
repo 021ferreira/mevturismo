@@ -16,7 +16,7 @@ function renderTrip(trip, user) {
     <div class="trip-departure">
       <div><strong>${dateTime(item.departure_at)}</strong><small>${escapeHTML(item.meeting_point || "Consulte o embarque")}</small></div>
       <div class="trip-price"><strong>${money(item.price)}</strong><small>por pessoa</small></div>
-      <button class="button button-dark reserve-button" data-departure="${item.id}">Reservar</button>
+      <label class="reserve-quantity"><span>Vagas</span><select class="reserve-seats" aria-label="Quantidade de vagas">${Array.from({length:8},(_,index)=>`<option value="${index+1}">${index+1}</option>`).join("")}</select></label><button class="button button-dark reserve-button" data-departure="${item.id}">Reservar</button>
     </div>`).join("");
   return `
     <article class="trip-card">
@@ -59,7 +59,7 @@ async function loadTrips() {
         return;
       }
       const { error: bookingError } = await supabase.from("bookings").insert({
-        departure_id: button.dataset.departure, user_id: currentUser.id, seats: 1, status: "pending"
+        departure_id: button.dataset.departure, user_id: currentUser.id, seats: Number(button.parentElement.querySelector(".reserve-seats").value), status: "pending"
       });
       if (bookingError) {
         alert(bookingError.message.includes("vagas") ? "Não há vagas suficientes nesta saída." : "Não foi possível solicitar a reserva. " + bookingError.message);
