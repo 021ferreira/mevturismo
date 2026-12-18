@@ -55,7 +55,7 @@ async function loadTrips() {
       button.disabled = true;
       const { data: { user: currentUser } } = await supabase.auth.getUser();
       if (!currentUser) {
-        location.href = "login.html?next=" + encodeURIComponent("conta.html?saida=" + button.dataset.departure);
+        location.href = "login.html?next=" + encodeURIComponent("conta.html?saida=" + button.dataset.departure + "&lugares=" + button.parentElement.querySelector(".reserve-seats").value);
         return;
       }
       const { error: bookingError } = await supabase.from("bookings").insert({
