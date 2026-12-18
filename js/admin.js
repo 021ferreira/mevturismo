@@ -2,6 +2,35 @@ import { supabase, money, dateTime, requireAdmin, showMessage, escapeHTML } from
 
 const user = await requireAdmin();
 if (user) {
+  const superAdminPanel = document.querySelector("#admin-management-panel");
+  if (user.app_metadata?.role === "super_admin" && superAdminPanel) {
+    superAdminPanel.hidden = false;
+    const adminAddForm = document.querySelector("#admin-add-form");
+    const adminManagementMessage = document.querySelector("#admin-management-message");
+    adminAddForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const submitButton = adminAddForm.querySelector('[type="submit"]');
+      submitButton.disabled = true;
+      adminManagementMessage.hidden = true;
+      const email = adminAddForm.elements.namedItem("email").value.trim().toLowerCase();
+      const { data, error } = await supabase.functions.invoke("add-admin", { body: { email } });
+      if (error) {
+        let detail = error.message || "Não foi possível adicionar o administrador.";
+        try {
+          const payload = await error.context?.json();
+          if (payload?.error) detail = payload.error;
+        } catch {}
+        showMessage(adminManagementMessage, detail, "error");
+      } else if (data?.success) {
+        showMessage(adminManagementMessage, data.message || "Administrador adicionado.", "success");
+        adminAddForm.reset();
+      } else {
+        showMessage(adminManagementMessage, data?.error || "Não foi possível adicionar o administrador.", "error");
+      }
+      submitButton.disabled = false;
+    });
+  }
+
   const form = document.querySelector("#trip-form");
   const field = name => form.elements.namedItem(name);
   const message = document.querySelector("#admin-message");
