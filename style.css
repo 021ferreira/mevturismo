@@ -224,3 +224,9 @@ body[data-theme="dark"] .form-message.error{color:#ff9d9d}
  .booking-actions{justify-items:start}
  .account-header-actions{gap:9px}
 }
+
+.reserve-quantity{display:grid;gap:3px;color:var(--muted);font-size:9px;font-weight:700}
+.reserve-quantity select{width:58px;padding:8px 6px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.7);color:#123641;font:700 11px Figtree,sans-serif}
+body[data-theme="dark"] .reserve-quantity select{background:#102f3b;color:#edf3f3;color-scheme:dark}
+.trip-departure{grid-template-columns:minmax(0,1fr) auto auto auto}
+@media(max-width:520px){.trip-departure{grid-template-columns:1fr auto auto}.trip-departure .reserve-quantity{grid-column:1}.trip-departure .button{grid-column:1/-1}}
