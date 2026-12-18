@@ -1,6 +1,7 @@
 import { supabase, showMessage } from "./supabase.js";
 
 const form = document.querySelector("#auth-form");
+const field = name => form.elements.namedItem(name);
 const message = document.querySelector("#auth-message");
 const params = new URLSearchParams(location.search);
 const next = params.get("next");
@@ -10,6 +11,7 @@ document.querySelectorAll("[data-auth-tab]").forEach(tab => tab.addEventListener
   const signup = tab.dataset.authTab === "signup";
   document.querySelectorAll("[data-auth-tab]").forEach(item => item.classList.toggle("active", item === tab));
   document.querySelector("#signup-fields").hidden = !signup;
+  field("full_name").required = signup;
   document.querySelector("#auth-submit").textContent = signup ? "Criar minha conta" : "Entrar";
   document.querySelector("#auth-title").textContent = signup ? "Crie sua conta" : "Bem-vindo de volta";
   document.querySelector("#auth-subtitle").textContent = signup
@@ -18,17 +20,19 @@ document.querySelectorAll("[data-auth-tab]").forEach(tab => tab.addEventListener
   document.querySelector("#auth-mode").value = signup ? "signup" : "login";
 }));
 
+field("full_name").required = false;
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const button = document.querySelector("#auth-submit");
   button.disabled = true;
   const mode = document.querySelector("#auth-mode").value;
-  const email = form.email.value.trim();
-  const password = form.password.value;
+  const email = field("email").value.trim();
+  const password = field("password").value;
   let error;
   if (mode === "signup") {
-    const fullName = form.full_name.value.trim();
-    const phone = form.phone.value.trim();
+    const fullName = field("full_name").value.trim();
+    const phone = field("phone").value.trim();
     const result = await supabase.auth.signUp({
       email, password,
       options: { data: { full_name: fullName, phone }, emailRedirectTo: new URL("conta.html", location.href).href }
