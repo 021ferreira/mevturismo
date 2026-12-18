@@ -105,9 +105,16 @@ if (user) {
     ctx.fillRect(0, 0, width, height);
 
     const margin = format === "story" ? 86 : 78;
-    const scale = width / 1080;
-    const topY = format === "story" ? 150 : 112;
+    const topY = format === "story" ? 250 : 190;
     ctx.textBaseline = "alphabetic";
+
+    // A marca fica no topo da arte, centralizada e com respiro.
+    if (logo) {
+      const logoWidth = format === "story" ? 330 : 300;
+      const logoHeight = logoWidth * (logo.height / logo.width);
+      const logoTop = format === "story" ? 62 : 38;
+      ctx.drawImage(logo, (width - logoWidth) / 2, logoTop, logoWidth, logoHeight);
+    }
 
     ctx.fillStyle = "rgba(255,255,255,.13)";
     ctx.strokeStyle = "rgba(255,255,255,.34)";
@@ -151,10 +158,7 @@ if (user) {
       y = drawWrapped(ctx, "EMBARQUE: " + details.meetingPoint, margin, y, width - margin * 2, 36, 2);
     }
 
-    const logoWidth = format === "story" ? 290 : 260;
-    const logoHeight = logo ? logoWidth * (logo.height / logo.width) : 0;
     const footerY = height - (format === "story" ? 170 : 125);
-    if (logo) ctx.drawImage(logo, margin, footerY - logoHeight, logoWidth, logoHeight);
     ctx.fillStyle = "rgba(255,255,255,.72)";
     ctx.font = "600 20px Figtree, Arial, sans-serif";
     ctx.textAlign = "right";
