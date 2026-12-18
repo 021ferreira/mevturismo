@@ -230,3 +230,14 @@ body[data-theme="dark"] .form-message.error{color:#ff9d9d}
 body[data-theme="dark"] .reserve-quantity select{background:#102f3b;color:#edf3f3;color-scheme:dark}
 .trip-departure{grid-template-columns:minmax(0,1fr) auto auto auto}
 @media(max-width:520px){.trip-departure{grid-template-columns:1fr auto auto}.trip-departure .reserve-quantity{grid-column:1}.trip-departure .button{grid-column:1/-1}}
+
+
+/* Gestão de administradores: ferramenta exclusiva dos superadministradores */
+.super-admin-panel{border-color:rgba(164,122,37,.34);background:linear-gradient(135deg,rgba(232,190,104,.09),var(--glass))}
+.super-admin-panel .section-kicker{display:block;margin-bottom:10px;color:#a47a25;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.admin-management-description{max-width:680px;margin:-8px 0 22px;color:var(--muted);font-size:13px;line-height:1.7}
+.admin-add-form{max-width:620px}
+.admin-add-form .form-actions{margin-top:0}
+.admin-add-form .button{width:auto}
+body[data-theme="dark"] .super-admin-panel{border-color:rgba(239,189,85,.3);background:linear-gradient(135deg,rgba(239,189,85,.08),rgba(18,48,59,.9))}
+@media(max-width:520px){.admin-add-form .button{width:100%}}
