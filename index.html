@@ -25,6 +25,7 @@
       <nav class="nav" aria-label="Navegação principal">
         <a href="#excursões">Excursões</a>
         <a href="#sobre">A M&V</a>
+        <a href="login.html" data-account-link>Entrar</a>
         <a href="#contato" class="nav-cta">Fale conosco <span>↗</span></a>
       </nav>
     </div>
@@ -46,7 +47,7 @@
           <p>Confira os roteiros disponíveis, consulte as informações de cada saída e reserve sua vaga diretamente com a equipe.</p>
           <a class="button button-dark" href="#excursões">Conhecer excursões <span>↗</span></a>
           <small>Somente excursões com programação definida.</small>
-        </div> </form>
+        </div>
       </div>
       <div class="wrap hero-bottom"><span>VIAGENS · PASSEIOS · EXCURSÕES</span><span>RIO DE JANEIRO, RJ</span></div>
     </section>
@@ -58,10 +59,12 @@
           <h2>Escolha sua próxima<br><em>excursão.</em></h2>
           <p>Aqui você encontra apenas excursões organizadas pela M&V Turismo, com destino e programação definidos.</p>
         </div>
-        <div class="excursions-empty">
+        <p class="trip-load-status" id="trips-status">Carregando viagens e passeios...</p>
+        <div class="trip-grid" id="trips-grid"></div>
+        <div class="excursions-empty" id="trips-empty" hidden>
           <span class="form-kicker">AGENDA DE EXCURSÕES</span>
           <h3>Novas excursões em breve.</h3>
-          <p>Estamos preparando os próximos roteiros. Fale com a equipe para consultar as saídas disponíveis e receber as informações.</p>
+          <p>Estamos preparando os próximos roteiros. Volte em breve para conferir as novidades.</p>
           <a class="button button-dark" href="https://wa.me/5521997944651?text=Ol%C3%A1%2C%20M%26V%20Turismo!%20Gostaria%20de%20consultar%20as%20pr%C3%B3ximas%20excurs%C3%B5es." target="_blank" rel="noopener">Consultar excursões <span>↗</span></a>
         </div>
       </div>
@@ -90,12 +93,13 @@
           <h3>Informações e reservas</h3>
           <p>Consulte os detalhes das excursões e garanta sua vaga.</p>
           <a class="button button-dark" href="https://wa.me/5521997944651?text=Ol%C3%A1%2C%20M%26V%20Turismo!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20excurs%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp <span>↗</span></a>
-        </div> </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer"><div class="wrap footer-inner"><a href="#inicio" class="footer-logo"><img src="branding/logow3.png" alt="M&V Turismo"></a><span>© <span id="year"></span> M&V Turismo. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
   <script src="script.js"></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>
