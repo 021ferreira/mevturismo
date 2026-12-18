@@ -21,7 +21,8 @@ export const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char 
 export async function requireUser() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) {
-    location.href = "login.html?next=" + encodeURIComponent(location.pathname + location.search);
+    const prefix = location.pathname.includes("/admin/") ? "../" : "";
+    location.href = prefix + "login.html?next=" + encodeURIComponent(location.pathname.includes("/admin/") ? "../conta.html" : location.pathname + location.search);
     return null;
   }
   return user;
@@ -31,7 +32,7 @@ export async function requireAdmin() {
   const user = await requireUser();
   if (!user) return null;
   if (user.app_metadata?.role !== "admin") {
-    document.body.innerHTML = '<main class="account-shell"><section class="account-panel"><h1>Acesso restrito</h1><p>Esta área é exclusiva da equipe administrativa da M&V Turismo.</p><a class="button button-dark" href="index.html">Voltar ao site</a></section></main>';
+    document.body.innerHTML = '<main class="account-shell"><section class="account-panel"><h1>Acesso restrito</h1><p>Esta área é exclusiva da equipe administrativa da M&V Turismo.</p><a class="button button-dark" href="../index.html">Voltar ao site</a></section></main>';
     return null;
   }
   return user;
