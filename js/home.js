@@ -43,6 +43,7 @@ async function loadTrips() {
     console.error(error);
     return;
   }
+  status.hidden = true;
   grid.innerHTML = (data || []).map(trip => renderTrip(trip,user)).join("");
   empty.hidden = Boolean(data?.length);
   if (user) {
