@@ -142,3 +142,85 @@ body[data-theme="dark"] .filter.is-active,body[data-theme="dark"] .filter:hover{
   font-size: clamp(25px, 3vw, 34px);
 }
 .contact-cta p { margin: 0 0 10px; }
+
+
+/* Catálogo dinâmico de viagens e área autenticada */
+.trip-load-status{font-size:13px;color:var(--muted);margin:25px 0}
+.trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.trip-card{overflow:hidden;border:1px solid var(--line);border-radius:23px;background:var(--glass);box-shadow:var(--glass-shadow);backdrop-filter:blur(16px)}
+.trip-cover{height:230px;background:linear-gradient(135deg,#174454,#0b2c36);background-position:center;background-size:cover;position:relative}
+.trip-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,24,32,.45),transparent 65%)}
+.trip-cover>span{position:absolute;z-index:1;left:18px;bottom:17px;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.84);color:#123641;font-size:9px;font-weight:800;letter-spacing:1.3px}
+.trip-card-body{padding:23px}
+.trip-destination{display:block;color:#a47a25;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.trip-card h3,.booking-card h3,.admin-trip-row h3{font:700 24px/1.15 "Bricolage Grotesque",sans-serif;margin:8px 0}
+.trip-card-body>p{font-size:13px;line-height:1.75;color:var(--muted);margin:0 0 13px}
+.trip-duration{display:inline-block;color:var(--muted);font-size:11px;margin-bottom:12px}
+.trip-departures{display:grid;gap:10px;margin-top:12px}
+.trip-departure{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.trip-departure strong{display:block;font-size:12px}
+.trip-departure small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.trip-price{text-align:right;white-space:nowrap}
+.trip-departure .button{padding:10px 13px;font-size:10px;white-space:nowrap}
+.no-departure{font-size:12px;color:var(--muted);padding:10px 0}
+.account-shell{min-height:calc(100vh - 112px);padding:65px 22px 90px;display:flex;align-items:flex-start;justify-content:center;gap:22px;flex-direction:column}
+.account-wide{width:min(1080px,100%);margin:auto}
+.account-panel{width:100%;padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--glass);box-shadow:var(--glass-shadow);backdrop-filter:blur(18px)}
+.auth-panel{max-width:510px;margin:35px auto}
+.account-panel h2{font:700 25px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 22px}
+.account-intro h1,.auth-panel h1{font:700 clamp(38px,5vw,56px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-1.8px;margin:15px 0}
+.account-intro p,.auth-panel>p{color:var(--muted);line-height:1.7}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border-radius:14px;background:rgba(100,120,125,.1);margin:25px 0}
+.auth-tabs button{padding:11px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.auth-tabs button.active{background:var(--glass);color:var(--ink);box-shadow:0 4px 15px rgba(0,0,0,.07)}
+.data-form{display:grid;gap:16px}
+.data-form label{display:grid;gap:7px;color:var(--muted);font-size:12px;font-weight:700}
+.data-form input,.data-form textarea,.data-form select{width:100%;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.68);color:#123641;outline-offset:2px}
+.data-form input:focus,.data-form textarea:focus,.data-form select:focus{outline:2px solid var(--gold)}
+body[data-theme="dark"] .data-form input,body[data-theme="dark"] .data-form textarea,body[data-theme="dark"] .data-form select{background:#102f3b;color:#edf3f3;color-scheme:dark}
+.data-form input:disabled{opacity:.65}
+.data-form .button{width:100%;justify-content:center}
+.auth-footnote{font-size:10px!important;margin-top:20px}
+.form-message{padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.6}
+.form-message.success{background:rgba(47,158,122,.12);color:#23815f}
+.form-message.error{background:rgba(194,65,65,.12);color:#b63b3b}
+.form-message.info{background:rgba(16,96,120,.1);color:var(--teal)}
+.account-columns{display:grid;grid-template-columns:.75fr 1.25fr;gap:20px;width:100%;align-items:start}
+.account-header-actions,.form-actions,.admin-row-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.account-header-actions{margin-left:auto}
+.text-button{border:0;background:none;color:var(--teal);font-size:12px;font-weight:800;cursor:pointer;padding:8px 0}
+.stack-list{display:grid;gap:12px}
+.booking-card,.admin-trip-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line)}
+.booking-card:last-child,.admin-trip-row:last-child{border-bottom:0}
+.booking-card p,.admin-trip-row small{font-size:11px;color:var(--muted);margin:6px 0}
+.booking-card strong{font-size:13px}
+.booking-actions{display:grid;justify-items:end;gap:9px}
+.status-pill{display:inline-flex;padding:7px 10px;border-radius:99px;background:rgba(16,96,120,.1);color:var(--teal);font-size:10px;font-weight:800;white-space:nowrap}
+.status-pill.confirmed{background:rgba(47,158,122,.14);color:#23815f}
+.status-pill.cancelled{background:rgba(194,65,65,.12);color:#b63b3b}
+.status-pill.pending{background:rgba(232,163,23,.15);color:#9b701b}
+.admin-form-panel{margin:20px 0}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.form-actions{margin-top:5px}
+.form-actions .button{width:auto}
+body[data-theme="dark"] .trip-card{background:rgba(18,48,59,.86)}
+body[data-theme="dark"] .account-panel{background:rgba(18,48,59,.88)}
+body[data-theme="dark"] .auth-tabs{background:rgba(255,255,255,.07)}
+body[data-theme="dark"] .auth-tabs button.active{background:rgba(255,255,255,.12);color:#edf3f3}
+body[data-theme="dark"] .form-message.success{color:#7ed6b1}
+body[data-theme="dark"] .form-message.error{color:#ff9d9d}
+@media(max-width:760px){
+ .trip-grid{grid-template-columns:1fr}
+ .account-columns{grid-template-columns:1fr}
+ .account-shell{padding:35px 18px 60px}
+ .account-panel{padding:22px}
+ .trip-cover{height:190px}
+}
+@media(max-width:520px){
+ .trip-departure{grid-template-columns:1fr auto;gap:8px}
+ .trip-departure .button{grid-column:1/-1;width:100%}
+ .admin-form-grid{grid-template-columns:1fr}
+ .booking-card,.admin-trip-row{align-items:flex-start;flex-direction:column}
+ .booking-actions{justify-items:start}
+ .account-header-actions{gap:9px}
+}
