@@ -4,3 +4,22 @@
 @media(max-width:390px){.destination-grid{grid-template-columns:1fr}.destination-image{height:190px}.form-row{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 @supports not ((backdrop-filter:blur(1px))){.site-header,.quick-quote,.contact-form,.nav{background:rgba(247,249,246,.96)}}
+
+/* Logo sizing refinement: larger marks across every brand placement */
+.site-header{height:112px}
+.brand{min-width:270px}
+.brand img{width:270px;max-height:100px}
+.about-mark img{width:285px;max-height:225px}
+.footer-logo img{width:185px;max-height:72px}
+@media(max-width:680px){
+  .site-header{height:94px}
+  .brand{min-width:0}
+  .brand img{width:215px;max-height:82px}
+  .nav{top:94px}
+  .about-mark{min-height:250px}
+  .about-mark img{width:230px;max-height:190px}
+  .footer-logo img{width:160px;max-height:62px}
+}
+@media(max-width:390px){
+  .brand img{width:190px;max-height:74px}
+}
