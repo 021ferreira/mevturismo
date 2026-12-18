@@ -58,3 +58,27 @@ document.querySelector("#contact-form").addEventListener("submit", event => {
   const message = data.get("mensagem").trim();
   openWhatsApp("Olá, M&V Turismo! Meu nome é " + name + "." + (destination ? " Tenho interesse em: " + destination + "." : "") + (message ? " " + message : ""));
 });
+
+
+// Alternância de tema com preferência salva neste navegador.
+const themeButton = document.querySelector(".theme-toggle");
+const savedTheme = localStorage.getItem("mev-theme");
+const initialTheme = savedTheme === "dark" || savedTheme === "light"
+  ? savedTheme
+  : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const applyTheme = theme => {
+  document.body.dataset.theme = theme;
+  const dark = theme === "dark";
+  themeButton?.setAttribute("aria-pressed", String(dark));
+  themeButton?.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
+  if (themeButton) {
+    themeButton.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
+    themeButton.querySelector(".theme-label").textContent = dark ? "Modo claro" : "Modo escuro";
+  }
+};
+applyTheme(initialTheme);
+themeButton?.addEventListener("click", () => {
+  const next = document.body.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("mev-theme", next);
+  applyTheme(next);
+});
