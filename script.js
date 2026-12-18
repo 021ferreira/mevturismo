@@ -15,50 +15,10 @@ navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click",
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll(".filter").forEach(item => {
-      const active = item === button;
-      item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    document.querySelectorAll(".destination-card").forEach(card => {
-      card.hidden = filter !== "todos" && card.dataset.region !== filter;
-    });
-  });
-});
-
-const destinationInput = document.querySelector('.contact-form [name="destino"]');
-document.querySelectorAll("[data-destination]").forEach(link => {
-  link.addEventListener("click", () => {
-    destinationInput.value = link.dataset.destination;
-  });
-});
-
 const openWhatsApp = message => {
   const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
   window.open(url, "_blank", "noopener,noreferrer");
 };
-const formatDate = value => value ? value.split("-").reverse().join("/") : "";
-
-document.querySelector("#quick-quote").addEventListener("submit", event => {
-  event.preventDefault();
-  const destination = document.querySelector("#quick-destination").value || "quero sugestões de destino";
-  const date = formatDate(document.querySelector("#quick-date").value);
-  const people = document.querySelector("#quick-people").value || "2";
-  openWhatsApp("Olá, M&V Turismo! Gostaria de solicitar um orçamento. Destino: " + destination + (date ? ". Data prevista: " + date : "") + ". Viajantes: " + people + ".");
-});
-
-document.querySelector("#contact-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const name = data.get("nome").trim();
-  const destination = data.get("destino").trim();
-  const message = data.get("mensagem").trim();
-  openWhatsApp("Olá, M&V Turismo! Meu nome é " + name + "." + (destination ? " Tenho interesse em: " + destination + "." : "") + (message ? " " + message : ""));
-});
-
 
 // Alternância de tema com preferência salva neste navegador.
 const themeButton = document.querySelector(".theme-toggle");
