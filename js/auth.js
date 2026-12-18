@@ -31,7 +31,7 @@ form.addEventListener("submit", async event => {
     const phone = form.phone.value.trim();
     const result = await supabase.auth.signUp({
       email, password,
-      options: { data: { full_name: fullName, phone }, emailRedirectTo: location.origin + "/conta.html" }
+      options: { data: { full_name: fullName, phone }, emailRedirectTo: new URL("conta.html", location.href).href }
     });
     error = result.error;
     if (!error && result.data.user && result.data.session) {
