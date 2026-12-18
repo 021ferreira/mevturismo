@@ -60,3 +60,39 @@ body[data-theme="dark"] .menu-toggle{background:rgba(255,255,255,.06);border-col
 body[data-theme="dark"] .menu-toggle span{background:#edf3f3}
 @media(max-width:680px){.theme-toggle{margin-left:auto;margin-right:10px;padding:9px 11px}.theme-label{font-size:10px}}
 @media(max-width:390px){.theme-toggle{gap:5px;padding:8px}.theme-label{display:none}}
+
+
+/* Ajustes de interface: tema compacto e Liquid Glass consistente nos controles */
+.header-inner{position:relative}
+.theme-toggle{order:3;margin-left:0;width:44px;height:44px;padding:0;border-radius:50%;font-size:0;flex:0 0 44px}
+.theme-icon{font-family:system-ui,sans-serif;font-size:21px;line-height:1}
+.nav{order:2;margin-left:auto;margin-right:24px}
+.menu-toggle{order:4}
+.theme-toggle,.nav-cta,.menu-toggle,.filter,.button{
+  position:relative;isolation:isolate;
+  -webkit-backdrop-filter:blur(18px) saturate(175%);
+  backdrop-filter:blur(18px) saturate(175%);
+  overflow:hidden;
+}
+.theme-toggle::before,.nav-cta::before,.menu-toggle::before,.filter::before,.button::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 48%,rgba(255,255,255,.16));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08);
+}
+.button{border:1px solid rgba(255,255,255,.24)}
+.button-gold{background:rgba(232,163,23,.82)}
+.button-dark{background:rgba(18,54,65,.78);border-color:rgba(255,255,255,.2)}
+.button-outline{background:rgba(255,255,255,.1)}
+.filter{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.55)}
+.filter.is-active,.filter:hover{background:rgba(18,54,65,.78)}
+.nav-cta{background:rgba(255,255,255,.24)}
+.theme-toggle{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.62)}
+body[data-theme="dark"] .theme-toggle{background:rgba(255,255,255,.1);border-color:rgba(220,238,240,.28)}
+body[data-theme="dark"] .button-dark{background:rgba(13,43,55,.78)}
+body[data-theme="dark"] .filter{background:rgba(255,255,255,.07)}
+body[data-theme="dark"] .filter.is-active,body[data-theme="dark"] .filter:hover{background:rgba(239,189,85,.82);color:#172d34}
+@media(max-width:680px){
+  .theme-toggle{order:2;margin-left:auto;margin-right:10px}
+  .menu-toggle{order:3}
+  .nav{order:4;margin:0}
+}
