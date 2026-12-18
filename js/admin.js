@@ -115,6 +115,6 @@ if (user) {
     form.reset(); editingId=null; field("departure_id").value="";
     document.querySelector("#trip-form-title").textContent="Cadastrar nova viagem";
   });
-  document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href="index.html";});
+  document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href=new URL("../index.html",location.href).href;});
   loadAdminData();
 }
