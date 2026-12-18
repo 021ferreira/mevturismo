@@ -14,6 +14,7 @@ if (user) {
       supabase.from("bookings").select("id,seats,status,created_at,profiles!bookings_user_profile_fkey(full_name,phone),departures(departure_at,price,trips(title,destination))").order("created_at",{ascending:false})
     ]);
     if (tripError) showMessage(message,tripError.message,"error");
+    if (bookingError) showMessage(message,bookingError.message,"error");
     list.innerHTML = (trips || []).map(trip => `
       <article class="admin-trip-row">
         <div><span class="trip-destination">${escapeHTML(trip.category)} · ${escapeHTML(trip.destination)}</span><h3>${escapeHTML(trip.title)}</h3>
@@ -25,19 +26,19 @@ if (user) {
       const trip = trips.find(item => item.id === button.dataset.id);
       editingId = trip.id;
       field("title").value = trip.title;
-      form.slug.value = trip.slug;
-      form.category.value = trip.category;
-      form.destination.value = trip.destination;
-      form.description.value = trip.description || "";
-      form.duration_label.value = trip.duration_label || "";
-      form.cover_image_url.value = trip.cover_image_url || "";
-      form.status.value = trip.status;
-      form.departure_at.value = trip.departures?.[0]?.departure_at ? new Date(new Date(trip.departures[0].departure_at).getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16) : "";
-      form.return_at.value = trip.departures?.[0]?.return_at ? new Date(new Date(trip.departures[0].return_at).getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16) : "";
-      form.meeting_point.value = trip.departures?.[0]?.meeting_point || "";
-      form.price.value = trip.departures?.[0]?.price ?? "";
-      form.capacity.value = trip.departures?.[0]?.capacity ?? 1;
-      form.departure_id.value = trip.departures?.[0]?.id || "";
+      field("slug").value = trip.slug;
+      field("category").value = trip.category;
+      field("destination").value = trip.destination;
+      field("description").value = trip.description || "";
+      field("duration_label").value = trip.duration_label || "";
+      field("cover_image_url").value = trip.cover_image_url || "";
+      field("status").value = trip.status;
+      field("departure_at").value = trip.departures?.[0]?.departure_at ? new Date(new Date(trip.departures[0].departure_at).getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16) : "";
+      field("return_at").value = trip.departures?.[0]?.return_at ? new Date(new Date(trip.departures[0].return_at).getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16) : "";
+      field("meeting_point").value = trip.departures?.[0]?.meeting_point || "";
+      field("price").value = trip.departures?.[0]?.price ?? "";
+      field("capacity").value = trip.departures?.[0]?.capacity ?? 1;
+      field("departure_id").value = trip.departures?.[0]?.id || "";
       document.querySelector("#trip-form-title").textContent = "Editar viagem";
       window.scrollTo({top:0,behavior:"smooth"});
     }));
@@ -69,10 +70,10 @@ if (user) {
     message.className = "form-message";
     button.disabled = true;
     const tripPayload = {
-      title:field("title").value.trim(), slug:form.slug.value.trim() || field("title").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
-      category:form.category.value,destination:form.destination.value.trim(),description:form.description.value.trim(),
-      duration_label:form.duration_label.value.trim(),cover_image_url:form.cover_image_url.value.trim() || null,
-      status:form.status.value,created_by:user.id
+      title:field("title").value.trim(), slug:field("slug").value.trim() || field("title").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
+      category:field("category").value,destination:field("destination").value.trim(),description:field("description").value.trim(),
+      duration_label:field("duration_label").value.trim(),cover_image_url:field("cover_image_url").value.trim() || null,
+      status:field("status").value,created_by:user.id
     };
     let tripId = editingId;
     let result = editingId
@@ -82,17 +83,17 @@ if (user) {
     tripId = result.data.id;
 
     const departurePayload = {
-      trip_id:tripId,departure_at:new Date(form.departure_at.value).toISOString(),
-      return_at:form.return_at.value ? new Date(form.return_at.value).toISOString() : null,
-      meeting_point:form.meeting_point.value.trim(),price:Number(form.price.value),capacity:Number(form.capacity.value),status:"open"
+      trip_id:tripId,departure_at:new Date(field("departure_at").value).toISOString(),
+      return_at:field("return_at").value ? new Date(field("return_at").value).toISOString() : null,
+      meeting_point:field("meeting_point").value.trim(),price:Number(field("price").value),capacity:Number(field("capacity").value),status:"open"
     };
-    const departureId = form.departure_id.value;
+    const departureId = field("departure_id").value;
     const departureResult = departureId
       ? await supabase.from("departures").update(departurePayload).eq("id",departureId)
       : await supabase.from("departures").insert(departurePayload);
     if (departureResult.error) { showMessage(message,"Viagem salva, mas houve um erro na saída: "+departureResult.error.message,"error"); button.disabled=false; return; }
 
-    const file = form.cover_file.files[0];
+    const file = field("cover_file").files[0];
     if (file) {
       const ext = file.name.split(".").pop().toLowerCase();
       const path = tripId + "/" + crypto.randomUUID() + "." + ext;
@@ -104,14 +105,14 @@ if (user) {
       }
     }
     if (!message.classList.contains("error")) showMessage(message,editingId ? "Viagem atualizada." : "Viagem cadastrada.","success");
-    form.reset(); editingId=null; form.departure_id.value="";
+    form.reset(); editingId=null; field("departure_id").value="";
     document.querySelector("#trip-form-title").textContent="Cadastrar nova viagem";
     button.disabled=false;
     loadAdminData();
   });
 
   document.querySelector("#reset-trip-form").addEventListener("click", () => {
-    form.reset(); editingId=null; form.departure_id.value="";
+    form.reset(); editingId=null; field("departure_id").value="";
     document.querySelector("#trip-form-title").textContent="Cadastrar nova viagem";
   });
   document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href="index.html";});
