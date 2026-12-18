@@ -26,7 +26,7 @@ if (user) {
   if (params.get("reserva") === "solicitada") showMessage(document.querySelector("#account-message"), "Solicitação de reserva enviada! A equipe poderá confirmar os detalhes com você.", "success");
   if (params.get("saida")) {
     const departureId = params.get("saida");
-    const { error } = await supabase.from("bookings").insert({ departure_id: departureId, user_id: user.id, seats: 1, status: "pending" });
+    const { error } = await supabase.from("bookings").insert({ departure_id: departureId, user_id: user.id, seats: Math.min(8, Math.max(1, Number(params.get("lugares") || 1))), status: "pending" });
     if (error) showMessage(document.querySelector("#account-message"), error.message, "error");
     else showMessage(document.querySelector("#account-message"), "Solicitação de reserva enviada!", "success");
     history.replaceState({}, "", "conta.html");
