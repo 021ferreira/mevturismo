@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="M&V Turismo — pacotes, passeios, transfers e viagens planejadas para você.">
+  <meta name="description" content="M&V Turismo — excursões organizadas para você viajar com tranquilidade.">
   <meta name="theme-color" content="#103d4a">
   <title>M&V Turismo | Sua próxima viagem começa aqui</title>
   <link rel="icon" type="image/png" href="branding/logo2.png">
@@ -23,9 +23,8 @@
       <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button>
       <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav" aria-label="Navegação principal">
-        <a href="#destinos">Destinos</a>
+        <a href="#excursões">Excursões</a>
         <a href="#sobre">A M&V</a>
-        <a href="#experiencias">Experiências</a>
         <a href="#contato" class="nav-cta">Fale conosco <span>↗</span></a>
       </nav>
     </div>
@@ -37,60 +36,34 @@
       <div class="wrap hero-layout">
         <div class="hero-copy">
           <span class="eyebrow">M&V TURISMO · AGÊNCIA DE TURISMO</span>
-          <h1>Seu próximo destino, <em>do seu jeito.</em></h1>
-          <p>Pacotes, passeios e transfers planejados para transformar sua vontade de viajar em uma experiência especial.</p>
-          <a class="button button-gold" href="#contato">Planeje sua viagem <span>↗</span></a>
+          <h1>Sua próxima viagem, <em>já tem destino.</em></h1>
+          <p>Excursões organizadas, com destino, programação e datas definidos. Escolha a próxima viagem e venha com a gente.</p>
+          <a class="button button-gold" href="#excursões">Ver excursões <span>↗</span></a>
         </div>
-        <form class="quick-quote" id="quick-quote" aria-label="Pedido rápido de orçamento">
-          <span class="form-kicker">COMECE POR AQUI</span>
-          <h2>Qual é o seu próximo destino?</h2>
-          <label>Destino ou tipo de viagem
-            <select name="destino" id="quick-destination">
-              <option value="">Quero sugestões</option>
-              <option>Rio de Janeiro e região</option>
-              <option>Praias do Nordeste</option>
-              <option>Serra e destinos do Sul</option>
-              <option>Viagem internacional</option>
-              <option>Excursão em grupo</option>
-              <option>Outro destino</option>
-            </select>
-          </label>
-          <div class="form-row">
-            <label>Data prevista
-              <input type="date" name="data" id="quick-date">
-            </label>
-            <label>Viajantes
-              <input type="number" name="pessoas" id="quick-people" min="1" max="99" value="2">
-            </label>
-          </div>
-          <button class="button button-dark" type="submit">Pedir orçamento no WhatsApp <span>↗</span></button>
-          <small>Sem compromisso. Vamos conversar sobre sua viagem.</small>
-        </form>
+        <div class="quick-quote excursion-highlight">
+          <span class="form-kicker">VIAGENS ORGANIZADAS</span>
+          <h2>Você escolhe a excursão. A gente cuida do resto.</h2>
+          <p>Confira os roteiros disponíveis, consulte as informações de cada saída e reserve sua vaga diretamente com a equipe.</p>
+          <a class="button button-dark" href="#excursões">Conhecer excursões <span>↗</span></a>
+          <small>Somente excursões com programação definida.</small>
+        </div> </form>
       </div>
       <div class="wrap hero-bottom"><span>VIAGENS · PASSEIOS · EXCURSÕES</span><span>RIO DE JANEIRO, RJ</span></div>
     </section>
 
-    <section class="section destinations" id="destinos">
+    <section class="section destinations" id="excursões">
       <div class="wrap">
-        <div class="section-top"><span class="section-kicker">01 — INSPIRAÇÃO</span><span class="section-index">ESCOLHA SEU CAMINHO</span></div>
+        <div class="section-top"><span class="section-kicker">01 — PRÓXIMAS VIAGENS</span><span class="section-index">ROTEIROS DEFINIDOS</span></div>
         <div class="section-heading">
-          <h2>Tem sempre um lugar<br><em>esperando por você.</em></h2>
-          <p>Algumas ideias para começar a sonhar. Conte pra gente o que procura e montamos uma proposta de acordo com seu grupo e suas datas.</p>
+          <h2>Escolha sua próxima<br><em>excursão.</em></h2>
+          <p>Aqui você encontra apenas excursões organizadas pela M&V Turismo, com destino e programação definidos.</p>
         </div>
-        <div class="filter-row" role="group" aria-label="Filtrar destinos por região">
-          <button class="filter is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="filter" type="button" data-filter="rio" aria-pressed="false">Rio e região</button>
-          <button class="filter" type="button" data-filter="nordeste" aria-pressed="false">Nordeste</button>
-          <button class="filter" type="button" data-filter="sul" aria-pressed="false">Sul</button>
-          <button class="filter" type="button" data-filter="internacional" aria-pressed="false">Internacional</button>
+        <div class="excursions-empty">
+          <span class="form-kicker">AGENDA DE EXCURSÕES</span>
+          <h3>Novas excursões em breve.</h3>
+          <p>Estamos preparando os próximos roteiros. Fale com a equipe para consultar as saídas disponíveis e receber as informações.</p>
+          <a class="button button-dark" href="https://wa.me/5521997944651?text=Ol%C3%A1%2C%20M%26V%20Turismo!%20Gostaria%20de%20consultar%20as%20pr%C3%B3ximas%20excurs%C3%B5es." target="_blank" rel="noopener">Consultar excursões <span>↗</span></a>
         </div>
-        <div class="destination-grid" id="destination-grid">
-          <article class="destination-card" data-region="rio"><div class="destination-image image-rio"><span>RIO DE JANEIRO</span></div><div class="destination-info"><h3>Rio e região</h3><p>Paisagens, passeios e experiências pertinho de casa.</p><a href="#contato" data-destination="Rio e região">Consultar viagem <span>↗</span></a></div></article>
-          <article class="destination-card" data-region="nordeste"><div class="destination-image image-nordeste"><span>NORDESTE</span></div><div class="destination-info"><h3>Sol e mar</h3><p>Praias, piscinas naturais e dias para desacelerar.</p><a href="#contato" data-destination="Praias do Nordeste">Consultar viagem <span>↗</span></a></div></article>
-          <article class="destination-card" data-region="sul"><div class="destination-image image-sul"><span>SUL DO BRASIL</span></div><div class="destination-info"><h3>Serra e natureza</h3><p>Clima de montanha, gastronomia e belas paisagens.</p><a href="#contato" data-destination="Serra e destinos do Sul">Consultar viagem <span>↗</span></a></div></article>
-          <article class="destination-card" data-region="internacional"><div class="destination-image image-mundo"><span>INTERNACIONAL</span></div><div class="destination-info"><h3>Novos horizontes</h3><p>Novas culturas e histórias para levar na bagagem.</p><a href="#contato" data-destination="Viagem internacional">Consultar viagem <span>↗</span></a></div></article>
-        </div>
-        <p class="fine-print">Destinos ilustrativos. Consulte a agência para verificar roteiros, disponibilidade, datas e valores.</p>
       </div>
     </section>
 
@@ -101,37 +74,23 @@
       </div>
     </section>
 
-    <section class="section experiences" id="experiencias">
-      <div class="wrap">
-        <div class="section-top"><span class="section-kicker">03 — COMO TRABALHAMOS</span><span class="section-index">DO PLANO À VIAGEM</span></div>
-        <div class="section-heading"><h2>Você imagina.<br><em>A gente organiza.</em></h2><p>Atendimento próximo para viagens individuais, em família ou em grupo.</p></div>
-        <div class="service-grid">
-          <article><span>01</span><h3>Roteiro sob medida</h3><p>Conte o destino, as datas e o estilo de viagem que procura. A proposta é pensada a partir das suas necessidades.</p></article>
-          <article><span>02</span><h3>Tudo organizado</h3><p>Consulte opções de hospedagem, passeios, passagens e transfers em um planejamento integrado.</p></article>
-          <article><span>03</span><h3>Grupos e excursões</h3><p>Organização de viagens para famílias, grupos, igrejas, escolas e empresas.</p></article>
-          <article><span>04</span><h3>Atendimento próximo</h3><p>Tire dúvidas e converse com a equipe pelo WhatsApp durante o planejamento.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="statement"><div class="wrap"><span class="eyebrow">M&V TURISMO</span><h2>Seu próximo capítulo<br>pode começar <em>agora.</em></h2><a class="button button-outline" href="#contato">Vamos planejar? <span>↗</span></a></div></section>
+    <section class="statement"><div class="wrap"><span class="eyebrow">M&V TURISMO</span><h2>Sua próxima história<br>começa na <em>estrada.</em></h2><a class="button button-outline" href="#contato">Ver excursões <span>↗</span></a></div></section>
 
     <section class="section contact" id="contato">
       <div class="wrap contact-grid">
-        <div class="contact-copy"><span class="section-kicker">04 — FALE COM A GENTE</span><h2>Vamos tirar essa viagem <em>do papel?</em></h2><p>Conte um pouco sobre o que você está planejando. Nossa equipe recebe sua mensagem e continua o atendimento pelo WhatsApp.</p>
+        <div class="contact-copy"><span class="section-kicker">04 — FALE COM A GENTE</span><h2>Bora embarcar na <em>próxima excursão?</em></h2><p>Fale com a equipe para tirar dúvidas sobre roteiros, datas, valores e disponibilidade de vagas nas excursões.</p>
           <div class="contact-details">
             <a href="https://wa.me/5521997944651" target="_blank" rel="noopener"><span>WHATSAPP</span>(21) 99794-4651 ↗</a>
             <a href="mailto:mevturismo@mevturismo.com.br"><span>E-MAIL</span>mevturismo@mevturismo.com.br ↗</a>
             <a href="https://www.instagram.com/mev.turismorio" target="_blank" rel="noopener"><span>INSTAGRAM</span>@mev.turismorio ↗</a>
           </div>
         </div>
-        <form class="contact-form" id="contact-form">
-          <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como podemos chamar você?"></label>
-          <label>Destino ou ideia de viagem<input name="destino" placeholder="Ex.: viagem em família para o Nordeste"></label>
-          <label>Mensagem<textarea name="mensagem" rows="4" placeholder="Datas, quantidade de pessoas, dúvidas..."></textarea></label>
-          <button class="button button-dark" type="submit">Enviar pelo WhatsApp <span>↗</span></button>
-          <small>Ao enviar, uma conversa será aberta no WhatsApp com os dados preenchidos.</small>
-        </form>
+        <div class="contact-form contact-cta">
+          <span class="form-kicker">FALE DIRETO COM A EQUIPE</span>
+          <h3>Informações e reservas</h3>
+          <p>Consulte os detalhes das excursões e garanta sua vaga.</p>
+          <a class="button button-dark" href="https://wa.me/5521997944651?text=Ol%C3%A1%2C%20M%26V%20Turismo!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20excurs%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp <span>↗</span></a>
+        </div> </form>
       </div>
     </section>
   </main>
