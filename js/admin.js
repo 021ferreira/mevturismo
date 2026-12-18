@@ -3,6 +3,7 @@ import { supabase, money, dateTime, requireAdmin, showMessage, escapeHTML } from
 const user = await requireAdmin();
 if (user) {
   const form = document.querySelector("#trip-form");
+  const field = name => form.elements.namedItem(name);
   const message = document.querySelector("#admin-message");
   let editingId = null;
   const list = document.querySelector("#admin-trip-list");
@@ -64,6 +65,8 @@ if (user) {
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const button = form.querySelector('[type="submit"]');
+    message.hidden = true;
+    message.className = "form-message";
     button.disabled = true;
     const tripPayload = {
       title:field("title").value.trim(), slug:form.slug.value.trim() || field("title").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
