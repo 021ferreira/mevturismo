@@ -354,6 +354,106 @@ if (user) {
     form.reset(); editingId=null; field("departure_id").value="";
     document.querySelector("#trip-form-title").textContent="Cadastrar nova viagem";
   });
+
+  const testimonialAdminForm = document.querySelector("#admin-testimonial-form");
+  const testimonialAdminList = document.querySelector("#admin-testimonial-list");
+  const testimonialAdminMessage = document.querySelector("#admin-testimonial-message");
+  const testimonialAdminField = name => testimonialAdminForm.elements.namedItem(name);
+
+  async function loadAdminTestimonials() {
+    const {data, error} = await supabase.from("testimonials").select("*").order("created_at",{ascending:false});
+    if (error) {
+      testimonialAdminList.textContent = "Não foi possível carregar os relatos: " + error.message;
+      return;
+    }
+    testimonialAdminList.innerHTML = (data || []).map(item => `
+      <article class="admin-trip-row testimonial-admin-row">
+        <div class="testimonial-admin-copy">
+          <span class="trip-destination">${escapeHTML(item.customer_name)} · ${item.created_by_admin ? "Cadastrado pela equipe" : "Enviado pelo cliente"}</span>
+          <h3>${"★".repeat(item.rating)} <span class="testimonial-admin-status">${({pending:"Aguardando aprovação",approved:"Aprovado",rejected:"Não aprovado"})[item.status]}</span></h3>
+          <p>${escapeHTML(item.content)}</p>
+          ${item.photo_url ? `<a href="${escapeHTML(item.photo_url)}" target="_blank" rel="noopener">Ver foto enviada</a>` : ""}
+        </div>
+        <div class="admin-row-actions">
+          <button class="text-button testimonial-edit" data-id="${item.id}">Editar</button>
+          ${item.status !== "approved" ? `<button class="text-button testimonial-status" data-id="${item.id}" data-status="approved">Aprovar</button>` : ""}
+          ${item.status !== "rejected" ? `<button class="text-button testimonial-status" data-id="${item.id}" data-status="rejected">Não aprovar</button>` : ""}
+          <button class="text-button testimonial-delete" data-id="${item.id}">Excluir</button>
+        </div>
+      </article>`).join("") || '<p class="no-departure">Nenhum relato recebido até agora.</p>';
+
+    testimonialAdminList.querySelectorAll(".testimonial-edit").forEach(button => button.addEventListener("click", () => {
+      const item = data.find(row => row.id === button.dataset.id);
+      testimonialAdminField("testimonial_id").value = item.id;
+      testimonialAdminField("customer_name").value = item.customer_name;
+      testimonialAdminField("rating").value = String(item.rating);
+      testimonialAdminField("status").value = item.status;
+      testimonialAdminField("content").value = item.content;
+      testimonialAdminForm.scrollIntoView({behavior:"smooth",block:"center"});
+    }));
+    testimonialAdminList.querySelectorAll(".testimonial-status").forEach(button => button.addEventListener("click", async () => {
+      const {error:updateError} = await supabase.from("testimonials").update({status:button.dataset.status}).eq("id",button.dataset.id);
+      if (updateError) showMessage(testimonialAdminMessage,updateError.message,"error");
+      else loadAdminTestimonials();
+    }));
+    testimonialAdminList.querySelectorAll(".testimonial-delete").forEach(button => button.addEventListener("click", async () => {
+      if (!confirm("Excluir este relato?")) return;
+      const {error:deleteError} = await supabase.from("testimonials").delete().eq("id",button.dataset.id);
+      if (deleteError) showMessage(testimonialAdminMessage,deleteError.message,"error");
+      else loadAdminTestimonials();
+    }));
+  }
+
+  testimonialAdminForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const submitButton = testimonialAdminForm.querySelector('[type="submit"]');
+    submitButton.disabled = true;
+    testimonialAdminMessage.hidden = true;
+    const id = testimonialAdminField("testimonial_id").value;
+    const file = testimonialAdminField("photo").files[0];
+    let photoUrl = null;
+    if (file) {
+      if (file.size > 5 * 1024 * 1024 || !["image/jpeg","image/png","image/webp"].includes(file.type)) {
+        showMessage(testimonialAdminMessage,"Envie uma imagem JPG, PNG ou WEBP de até 5 MB.","error");
+        submitButton.disabled = false;
+        return;
+      }
+      const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = "admin/" + crypto.randomUUID() + "." + extension;
+      const {error:uploadError} = await supabase.storage.from("relato-media").upload(path,file,{upsert:false,contentType:file.type});
+      if (uploadError) {
+        showMessage(testimonialAdminMessage,"Não foi possível enviar a foto: " + uploadError.message,"error");
+        submitButton.disabled = false;
+        return;
+      }
+      photoUrl = supabase.storage.from("relato-media").getPublicUrl(path).data.publicUrl;
+    }
+    const payload = {
+      customer_name:testimonialAdminField("customer_name").value.trim(),
+      rating:Number(testimonialAdminField("rating").value),
+      content:testimonialAdminField("content").value.trim(),
+      status:testimonialAdminField("status").value,
+      created_by_admin:true,
+      ...(photoUrl ? {photo_url:photoUrl} : {})
+    };
+    const result = id
+      ? await supabase.from("testimonials").update(payload).eq("id",id)
+      : await supabase.from("testimonials").insert(payload);
+    if (result.error) showMessage(testimonialAdminMessage,result.error.message,"error");
+    else {
+      showMessage(testimonialAdminMessage,id ? "Relato atualizado." : "Relato cadastrado.","success");
+      testimonialAdminForm.reset();
+      testimonialAdminField("testimonial_id").value = "";
+      loadAdminTestimonials();
+    }
+    submitButton.disabled = false;
+  });
+  document.querySelector("#reset-testimonial-form").addEventListener("click", () => {
+    testimonialAdminForm.reset();
+    testimonialAdminField("testimonial_id").value = "";
+  });
+  loadAdminTestimonials();
+
   document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href=new URL("../index.html",location.href).href;});
   loadAdminData();
 }
