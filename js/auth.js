@@ -13,7 +13,7 @@ document.querySelectorAll("[data-auth-tab]").forEach(tab => tab.addEventListener
   document.querySelector("#signup-fields").hidden = !signup;
   field("full_name").required = signup;
   document.querySelector("#auth-submit").textContent = signup ? "Criar minha conta" : "Entrar";
-  document.querySelector("#auth-title").textContent = signup ? "Crie sua conta" : "Bem-vindo de volta";
+  document.querySelector("#auth-title").textContent = signup ? "Crie sua conta" : "Acesse sua conta";
   document.querySelector("#auth-subtitle").textContent = signup
     ? "Cadastre-se para acompanhar suas reservas e próximas viagens."
     : "Entre para acompanhar suas viagens e reservas.";
