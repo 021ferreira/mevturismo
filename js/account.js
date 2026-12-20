@@ -23,7 +23,7 @@ if (user) {
   });
 
   const params = new URLSearchParams(location.search);
-  if (params.get("reserva") === "solicitada") showMessage(document.querySelector("#account-message"), "Solicitação de reserva enviada! A equipe poderá confirmar os detalhes com você.", "success");
+  if (params.get("reserva") === "solicitada") showMessage(document.querySelector("#account-message"), "Sua solicitação foi enviada. Aguarde a confirmação da equipe.", "success");
   if (params.get("saida")) {
     const departureId = params.get("saida");
     const { error } = await supabase.from("bookings").insert({ departure_id: departureId, user_id: user.id, seats: Math.min(8, Math.max(1, Number(params.get("lugares") || 1))), status: "pending" });
@@ -37,11 +37,11 @@ if (user) {
     .eq("user_id",user.id).order("created_at",{ascending:false});
   const list = document.querySelector("#booking-list");
   if (error) list.innerHTML = '<p class="no-departure">Não foi possível carregar suas reservas.</p>';
-  else if (!bookings?.length) list.innerHTML = '<p class="no-departure">Você ainda não tem reservas. Confira as próximas excursões no site.</p>';
+  else if (!bookings?.length) list.innerHTML = '<p class="no-departure">Você ainda não fez reservas. Consulte os passeios disponíveis no site.</p>';
   else list.innerHTML = bookings.map(item => `
     <article class="booking-card">
       <div><span class="trip-destination">${escapeHTML(item.departures?.trips?.destination || "")}</span><h3>${escapeHTML(item.departures?.trips?.title || "Viagem M&V")}</h3>
-      <p>${item.departures?.departure_at ? dateTime(item.departures.departure_at) : ""} · ${item.seats} pessoa(s)</p>
+      <p>${item.departures?.departure_at ? dateTime(item.departures.departure_at) : ""} , ${item.seats} pessoa(s)</p>
       <strong>${money(item.departures?.price * item.seats)}</strong></div>
       <div class="booking-actions"><span class="status-pill ${item.status}">${({pending:"Aguardando confirmação",confirmed:"Confirmada",cancelled:"Cancelada"})[item.status]}</span>
       ${item.status === "pending" ? `<button class="text-button cancel-booking" data-id="${item.id}">Cancelar solicitação</button>` : ""}</div>
