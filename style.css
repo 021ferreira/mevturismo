@@ -328,3 +328,20 @@ body[data-theme="dark"] .site-header .nav{
   border-color:rgba(210,232,236,.16);
   box-shadow:0 18px 38px rgba(0,0,0,.34);
 }
+
+
+/* Cabeçalho em modo escuro: remover contornos dos controles */
+body[data-theme="dark"] .site-header .theme-toggle,
+body[data-theme="dark"] .site-header .nav-cta,
+body[data-theme="dark"] .site-header .menu-toggle {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body[data-theme="dark"] .site-header .theme-toggle::before,
+body[data-theme="dark"] .site-header .nav-cta::before,
+body[data-theme="dark"] .site-header .menu-toggle::before {
+  display: none !important;
+}
+body[data-theme="dark"] .site-header .nav {
+  border: 0 !important;
+}
