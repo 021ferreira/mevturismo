@@ -19,4 +19,23 @@
 <div class="form-actions"><button class="button button-dark" type="submit">Salvar viagem</button><button class="text-button" type="button" id="reset-trip-form">Limpar formulário</button></div><p class="form-message" id="admin-message" hidden></p></form></section>
 <section class="account-panel"><h2>Viagens cadastradas</h2><div id="admin-trip-list" class="stack-list">Carregando...</div></section>
 <section class="account-panel"><h2>Reservas recebidas</h2><div id="admin-booking-list" class="stack-list">Carregando...</div></section>
+
+<section class="account-panel testimonial-admin-panel">
+  <h2>Relatos de clientes</h2>
+  <p class="admin-management-description">Cadastre relatos da equipe ou revise os enviados pelos clientes. Apenas os aprovados aparecem no site.</p>
+  <form id="admin-testimonial-form" class="data-form admin-form">
+    <input type="hidden" name="testimonial_id">
+    <div class="admin-form-grid">
+      <label>Nome do cliente<input name="customer_name" required maxlength="100" placeholder="Nome que aparecerá no site"></label>
+      <label>Avaliação<select name="rating" required><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select></label>
+      <label>Status<select name="status"><option value="approved">Aprovado</option><option value="pending">Aguardando aprovação</option><option value="rejected">Não aprovado</option></select></label>
+      <label>Foto (opcional)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <label>Relato<textarea name="content" rows="4" minlength="10" maxlength="1200" required placeholder="Escreva o relato do cliente."></textarea></label>
+    <div class="form-actions"><button class="button button-dark" type="submit">Salvar relato</button><button class="text-button" type="button" id="reset-testimonial-form">Limpar formulário</button></div>
+    <p class="form-message" id="admin-testimonial-message" hidden></p>
+  </form>
+  <div id="admin-testimonial-list" class="stack-list">Carregando relatos...</div>
+</section>
+
 <section class="account-panel super-admin-panel" id="admin-management-panel" hidden><span class="section-kicker">ACESSO RESTRITO , SUPERADMINISTRADOR</span><h2>Adicionar administrador</h2><p class="admin-management-description">Informe o e-mail que a pessoa já utiliza na M&amp;V Turismo. Ela precisa ter criado a conta e confirmado o endereço antes de receber o acesso.</p><form id="admin-add-form" class="data-form admin-add-form"><label for="new-admin-email">E-mail vinculado à conta<input id="new-admin-email" name="email" type="email" autocomplete="email" required placeholder="nome@email.com"></label><div class="form-actions"><button class="button button-dark" type="submit">Adicionar administrador</button></div><p class="form-message" id="admin-management-message" hidden></p></form></section></main><script type="module" src="js/admin.js"></script></body></html>
