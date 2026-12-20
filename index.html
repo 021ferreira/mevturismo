@@ -25,6 +25,7 @@
       <nav class="nav" aria-label="Navegação principal">
         <a href="#excursões">Excursões</a>
         <a href="#sobre">A M&V</a>
+        <a href="#relatos">Relatos</a>
         <a href="login.html" data-account-link>Entrar</a>
         <a href="#contato" class="nav-cta">Fale conosco <span></span></a>
       </nav>
@@ -74,6 +75,32 @@
       <div class="wrap about-grid">
         <div class="about-mark"><img src="branding/logo3.png" alt="" loading="lazy"><span>MEV TURISMO</span></div>
         <div class="about-copy"><span class="section-kicker">02 : A M&V TURISMO</span><h2>Passeios organizados.<br><em>Boas experiências.</em></h2><p>A M&V Turismo oferece viagens, passeios e excursões com programação definida. Consulte as informações de cada saída e conte com nossa equipe em caso de dúvidas.</p><a class="text-link" href="#contato">Vamos conversar <span></span></a></div>
+      </div>
+    </section>
+
+
+    <section class="section testimonials-section" id="relatos">
+      <div class="wrap">
+        <div class="section-top"><span class="section-kicker">03 : EXPERIÊNCIAS DE QUEM VIAJOU</span><span class="section-index">RELATOS DE CLIENTES</span></div>
+        <div class="section-heading">
+          <h2>Quem viaja com a gente<br><em>tem histórias para contar.</em></h2>
+          <p>Confira as experiências compartilhadas por quem já esteve em uma viagem com a M&V Turismo.</p>
+        </div>
+        <p class="trip-load-status" id="testimonials-status">Carregando relatos...</p>
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+        <div class="testimonial-empty" id="testimonials-empty" hidden>Os primeiros relatos aparecerão aqui em breve.</div>
+        <div class="testimonial-form-panel">
+          <div><span class="form-kicker">CONTE COMO FOI</span><h3>Compartilhe sua experiência</h3><p>Seu relato será revisado pela equipe antes de aparecer nesta página.</p></div>
+          <div id="testimonial-login-prompt" class="testimonial-login-prompt" hidden><p>Entre na sua conta para enviar um relato.</p><a class="button button-dark" href="login.html?next=%2F%23relatos">Entrar para enviar</a></div>
+          <form id="testimonial-form" class="data-form testimonial-form" hidden>
+            <label>Seu nome<input name="customer_name" required maxlength="100" placeholder="Como gostaria de aparecer"></label>
+            <label>Sua avaliação<select name="rating" required><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select></label>
+            <label>Seu relato<textarea name="content" rows="4" minlength="10" maxlength="1200" required placeholder="Conte um pouco sobre sua experiência com a M&V Turismo."></textarea></label>
+            <label>Foto da viagem (opcional)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <button class="button button-dark" type="submit">Enviar relato</button>
+            <p class="form-message" id="testimonial-form-message" hidden></p>
+          </form>
+        </div>
       </div>
     </section>
 
