@@ -287,3 +287,44 @@ body[data-theme="dark"] .testimonial-card,body[data-theme="dark"] .testimonial-f
 body[data-theme="dark"] .testimonial-content,body[data-theme="dark"] .testimonial-form-panel h3{color:#edf3f3}
 @media(max-width:850px){.testimonials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.testimonial-form-panel{grid-template-columns:1fr}}
 @media(max-width:560px){.testimonials-grid{grid-template-columns:1fr}.testimonial-content{min-height:0}.testimonial-form-panel{padding:20px}.testimonial-form .button{width:100%}}
+
+
+/* Correção do Liquid Glass no cabeçalho em modo escuro */
+body[data-theme="dark"] .site-header{
+  background:rgba(5,22,30,.94);
+  border-bottom-color:rgba(190,215,218,.14);
+  -webkit-backdrop-filter:blur(28px) saturate(155%);
+  backdrop-filter:blur(28px) saturate(155%);
+}
+body[data-theme="dark"] .site-header .theme-toggle,
+body[data-theme="dark"] .site-header .nav-cta,
+body[data-theme="dark"] .site-header .menu-toggle{
+  background:rgba(22,55,67,.88);
+  color:#edf3f3;
+  border:1px solid rgba(210,232,236,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 18px rgba(0,0,0,.2);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+}
+body[data-theme="dark"] .site-header .theme-toggle::before,
+body[data-theme="dark"] .site-header .nav-cta::before,
+body[data-theme="dark"] .site-header .menu-toggle::before{
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 52%,rgba(4,20,28,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.035);
+}
+body[data-theme="dark"] .site-header .nav-cta:hover,
+body[data-theme="dark"] .site-header .theme-toggle:hover{
+  background:rgba(239,189,85,.94);
+  border-color:rgba(255,220,151,.72);
+  color:#172d34;
+}
+body[data-theme="dark"] .site-header .nav-cta:hover::before,
+body[data-theme="dark"] .site-header .theme-toggle:hover::before{
+  background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.04));
+}
+body[data-theme="dark"] .site-header .menu-toggle span{background:#edf3f3}
+body[data-theme="dark"] .site-header .nav{
+  background:rgba(7,28,37,.97);
+  border-color:rgba(210,232,236,.16);
+  box-shadow:0 18px 38px rgba(0,0,0,.34);
+}
