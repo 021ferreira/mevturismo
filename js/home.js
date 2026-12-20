@@ -26,9 +26,9 @@ function renderTrip(trip, user) {
       <div class="trip-card-body">
         <span class="trip-destination">${escapeHTML(trip.destination)}</span>
         <h3>${escapeHTML(trip.title)}</h3>
-        <p>${escapeHTML(trip.description || "Confira os detalhes desta experiência com a M&V Turismo.")}</p>
+        <p>${escapeHTML(trip.description || "Consulte as informações deste passeio com a M&V Turismo.")}</p>
         ${trip.duration_label ? `<small class="trip-duration">${escapeHTML(trip.duration_label)}</small>` : ""}
-        <div class="trip-departures">${departureMarkup || '<p class="no-departure">Novas datas em breve. Consulte nossa equipe.</p>'}</div>
+        <div class="trip-departures">${departureMarkup || '<p class="no-departure">Novas datas em breve. Consulte a equipe.</p>'}</div>
       </div>
     </article>`;
 }
@@ -62,7 +62,7 @@ async function loadTrips() {
         departure_id: button.dataset.departure, user_id: currentUser.id, seats: Number(button.parentElement.querySelector(".reserve-seats").value), status: "pending"
       });
       if (bookingError) {
-        alert(bookingError.message.includes("vagas") ? "Não há vagas suficientes nesta saída." : "Não foi possível solicitar a reserva. " + bookingError.message);
+        alert(bookingError.message.includes("vagas") ? "Não há vagas suficientes para esta saída." : "Não foi possível solicitar a reserva. " + bookingError.message);
         button.disabled = false;
         return;
       }
