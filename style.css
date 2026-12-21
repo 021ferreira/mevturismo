@@ -449,3 +449,29 @@ body[data-theme="dark"] .site-header .menu-toggle span{
     backdrop-filter:blur(28px) saturate(185%);
   }
 }
+
+
+/* Páginas institucionais: políticas e informações legais */
+.legal-page{padding:76px 0 100px;background:var(--paper);color:var(--ink)}
+.legal-wrap{max-width:900px}
+.legal-wrap>h1{margin:18px 0 16px;font:700 clamp(42px,6vw,68px)/1.04 "Bricolage Grotesque",sans-serif;letter-spacing:-2.5px}
+.legal-wrap>h1 em{font-style:normal;color:var(--gold)}
+.legal-lead{max-width:760px;color:var(--muted);font-size:17px;line-height:1.8}
+.legal-updated{margin:22px 0 45px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px}
+.legal-wrap section{padding:27px 0;border-top:1px solid var(--line)}
+.legal-wrap section h2{margin:0 0 14px;font:700 23px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.4px}
+.legal-wrap section p,.legal-wrap section li{color:var(--muted);font-size:14px;line-height:1.85}
+.legal-wrap section p{margin:10px 0}
+.legal-wrap section ul{padding-left:22px}
+.legal-wrap section li{padding:3px 0}
+.legal-wrap section a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.legal-wrap section strong{color:var(--ink)}
+.legal-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.legal-rates>div{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--glass)}
+.legal-rates strong{font:700 28px "Bricolage Grotesque",sans-serif;color:var(--gold)}
+.legal-rates span{font-size:12px;line-height:1.5;color:var(--muted)}
+.legal-back{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:25px}
+.footer-legal{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-legal a{color:#e9c16e}
+.footer-legal a:hover,.footer-inner>a:hover{color:#fff}
+@media(max-width:680px){.legal-page{padding:54px 0 70px}.legal-wrap>h1{font-size:44px;letter-spacing:-1.8px}.legal-lead{font-size:15px}.legal-wrap section{padding:22px 0}.legal-wrap section h2{font-size:21px}.legal-wrap section p,.legal-wrap section li{font-size:13px}.legal-rates{grid-template-columns:1fr}.legal-back{align-items:flex-start;flex-direction:column;gap:14px}.footer-legal{order:4;width:100%;gap:14px}.footer-inner{row-gap:14px}}
