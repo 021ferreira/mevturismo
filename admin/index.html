@@ -40,59 +40,7 @@
           Cadastre viagens e passeios, organize saídas e acompanhe reservas.
         </p>
       </div>
-      <section class="account-panel gallery-admin-panel">
-        <span class="section-kicker">
-          CONTEÚDO DO SITE
-        </span>
-        <h2>
-          Adicionar fotos à galeria
-        </h2>
-        <p class="admin-management-description">
-          Envie uma imagem, escreva a legenda que aparecerá abaixo dela e escolha se deseja publicá-la agora.
-        </p>
-        <form id="gallery-admin-form" class="data-form admin-form">
-          <input type="hidden" name="photo_id">
-          <div class="admin-form-grid">
-            <label>
-              Foto
-              <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
-            </label>
-            <label>
-              Ordem de exibição
-              <input name="position" type="number" min="0" step="1" value="0">
-            </label>
-            <label>
-              Visibilidade
-              <select name="is_published">
-                <option value="true">
-                  Publicada
-                </option>
-                <option value="false">
-                  Rascunho
-                </option>
-              </select>
-            </label>
-          </div>
-          <label>
-            Legenda
-            <textarea name="caption" rows="2" maxlength="300" placeholder="Escreva uma legenda para esta foto...">
-            </textarea>
-          </label>
-          <div class="form-actions">
-            <button class="button button-dark" type="submit">
-              Adicionar foto
-            </button>
-            <button class="text-button" type="button" id="reset-gallery-form">
-              Limpar
-            </button>
-          </div>
-          <p class="form-message" id="gallery-admin-message" hidden>
-          </p>
-        </form>
-        <div id="admin-gallery-list" class="stack-list">
-          Carregando fotos...
-        </div>
-      </section>
+      
       <section class="account-panel admin-form-panel">
         <h2 id="trip-form-title">
           Cadastrar nova viagem
@@ -332,6 +280,59 @@
         </form>
         <div id="admin-testimonial-list" class="stack-list">
           Carregando relatos...
+        </div>
+      </section>
+      <section class="account-panel gallery-admin-panel">
+        <span class="section-kicker">
+          CONTEÚDO DO SITE
+        </span>
+        <h2>
+          Adicionar fotos à galeria
+        </h2>
+        <p class="admin-management-description">
+          Envie uma imagem, escreva a legenda que aparecerá abaixo dela e escolha se deseja publicá-la agora.
+        </p>
+        <form id="gallery-admin-form" class="data-form admin-form">
+          <input type="hidden" name="photo_id">
+          <div class="admin-form-grid">
+            <label>
+              Foto
+              <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+            </label>
+            <label>
+              Ordem de exibição
+              <input name="position" type="number" min="0" step="1" value="0">
+            </label>
+            <label>
+              Visibilidade
+              <select name="is_published">
+                <option value="true">
+                  Publicada
+                </option>
+                <option value="false">
+                  Rascunho
+                </option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Legenda
+            <textarea name="caption" rows="2" maxlength="300" placeholder="Escreva uma legenda para esta foto...">
+            </textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button button-dark" type="submit">
+              Adicionar foto
+            </button>
+            <button class="text-button" type="button" id="reset-gallery-form">
+              Limpar
+            </button>
+          </div>
+          <p class="form-message" id="gallery-admin-message" hidden>
+          </p>
+        </form>
+        <div id="admin-gallery-list" class="stack-list">
+          Carregando fotos...
         </div>
       </section>
       <section class="account-panel super-admin-panel" id="admin-management-panel" hidden>
