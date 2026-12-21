@@ -103,7 +103,6 @@ async function loadGallery() {
     <figure class="gallery-card">
       <button class="gallery-card-open" type="button" data-photo-index="${index}" aria-label="Ampliar foto ${index + 1}">
         <img src="${escapeHTML(photo.url)}" alt="${escapeHTML(photo.caption || "Foto da MEV Turismo")}" loading="lazy">
-        <span class="gallery-card-zoom" aria-hidden="true">Ampliar <span>↗</span></span>
       </button>
       <figcaption>${escapeHTML(photo.caption)}</figcaption>
     </figure>
