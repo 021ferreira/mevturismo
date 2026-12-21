@@ -32,6 +32,8 @@ async function loadTestimonials() {
   testimonialsGrid.innerHTML = (data || []).map(renderTestimonial).join("");
   testimonialsEmpty.hidden = Boolean(data?.length);
   testimonialLoginPrompt.hidden = Boolean(user);
+  const accountLink = document.querySelector("[data-account-link]");
+  if (user && accountLink) { accountLink.textContent = "Minha conta"; accountLink.href = "/conta.html"; }
   testimonialForm.hidden = !user;
   if (user) {
     const {data: profile} = await supabase.from("profiles").select("full_name").eq("id",user.id).maybeSingle();
