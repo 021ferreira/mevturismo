@@ -454,6 +454,83 @@ if (user) {
   });
   loadAdminTestimonials();
 
+
+  const galleryForm = document.querySelector("#gallery-admin-form");
+  const galleryList = document.querySelector("#admin-gallery-list");
+  const galleryMessage = document.querySelector("#gallery-admin-message");
+  const galleryField = name => galleryForm.elements.namedItem(name);
+  async function loadAdminGallery() {
+    const {data, error} = await supabase.from("gallery_photos").select("*").order("position",{ascending:true}).order("created_at",{ascending:false});
+    if (error) { galleryList.textContent = "Não foi possível carregar as fotos: " + error.message; return; }
+    galleryList.innerHTML = (data || []).map(item => {
+      const url = supabase.storage.from("gallery-media").getPublicUrl(item.storage_path).data.publicUrl;
+      return `<article class="admin-trip-row gallery-admin-row">
+        <img src="${escapeHTML(url)}" alt="" class="gallery-admin-thumb">
+        <div class="gallery-admin-copy"><strong>${escapeHTML(item.caption || "Sem legenda")}</strong><small>${item.is_published ? "Publicada" : "Rascunho"} · Ordem ${item.position}</small></div>
+        <div class="admin-row-actions"><button class="text-button gallery-edit" data-id="${item.id}">Editar legenda</button><button class="text-button gallery-toggle" data-id="${item.id}" data-published="${item.is_published}">${item.is_published ? "Ocultar" : "Publicar"}</button><button class="text-button gallery-delete" data-id="${item.id}">Excluir</button></div>
+      </article>`;
+    }).join("") || '<p class="no-departure">Nenhuma foto cadastrada.</p>';
+    galleryList.querySelectorAll(".gallery-edit").forEach(button => button.addEventListener("click", () => {
+      const item = data.find(row => row.id === button.dataset.id);
+      galleryField("photo_id").value = item.id;
+      galleryField("caption").value = item.caption || "";
+      galleryField("position").value = item.position || 0;
+      galleryField("is_published").value = String(item.is_published);
+      galleryField("photo").required = false;
+      galleryForm.querySelector('[type="submit"]').textContent = "Salvar alterações";
+      galleryForm.scrollIntoView({behavior:"smooth",block:"center"});
+    }));
+    galleryList.querySelectorAll(".gallery-toggle").forEach(button => button.addEventListener("click", async () => {
+      const {error:updateError} = await supabase.from("gallery_photos").update({is_published:button.dataset.published !== "true"}).eq("id",button.dataset.id);
+      if (updateError) showMessage(galleryMessage,updateError.message,"error"); else loadAdminGallery();
+    }));
+    galleryList.querySelectorAll(".gallery-delete").forEach(button => button.addEventListener("click", async () => {
+      if (!confirm("Excluir esta foto da galeria?")) return;
+      const item = data.find(row => row.id === button.dataset.id);
+      const {error:deleteError} = await supabase.from("gallery_photos").delete().eq("id",item.id);
+      if (deleteError) showMessage(galleryMessage,deleteError.message,"error");
+      else { await supabase.storage.from("gallery-media").remove([item.storage_path]); loadAdminGallery(); }
+    }));
+  }
+  galleryForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = galleryForm.querySelector('[type="submit"]');
+    button.disabled = true;
+    galleryMessage.hidden = true;
+    const id = galleryField("photo_id").value;
+    const file = galleryField("photo").files[0];
+    let storagePath = null;
+    if (!id && !file) { showMessage(galleryMessage,"Selecione uma foto para continuar.","error"); button.disabled=false; return; }
+    if (file) {
+      if (file.size > 10 * 1024 * 1024 || !["image/jpeg","image/png","image/webp"].includes(file.type)) {
+        showMessage(galleryMessage,"Envie uma imagem JPG, PNG ou WEBP de até 10 MB.","error"); button.disabled=false; return;
+      }
+      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      storagePath = crypto.randomUUID() + "." + ext;
+      const {error:uploadError} = await supabase.storage.from("gallery-media").upload(storagePath,file,{upsert:false,contentType:file.type});
+      if (uploadError) { showMessage(galleryMessage,"Não foi possível enviar a foto: " + uploadError.message,"error"); button.disabled=false; return; }
+    }
+    const payload = {caption:galleryField("caption").value.trim(),position:Number(galleryField("position").value || 0),is_published:galleryField("is_published").value === "true"};
+    const result = id
+      ? await supabase.from("gallery_photos").update(payload).eq("id",id)
+      : await supabase.from("gallery_photos").insert({...payload,storage_path:storagePath,created_by:user.id});
+    if (result.error) {
+      if (storagePath) await supabase.storage.from("gallery-media").remove([storagePath]);
+      showMessage(galleryMessage,result.error.message,"error");
+    } else {
+      showMessage(galleryMessage,id ? "Foto atualizada." : "Foto adicionada à galeria.","success");
+      galleryForm.reset(); galleryField("photo_id").value=""; galleryField("position").value="0"; galleryField("photo").required=true;
+      galleryForm.querySelector('[type="submit"]').textContent="Adicionar foto";
+      loadAdminGallery();
+    }
+    button.disabled=false;
+  });
+  document.querySelector("#reset-gallery-form").addEventListener("click", () => {
+    galleryForm.reset(); galleryField("photo_id").value=""; galleryField("position").value="0"; galleryField("photo").required=true;
+    galleryForm.querySelector('[type="submit"]').textContent="Adicionar foto";
+  });
+  loadAdminGallery();
+
   document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href=new URL("../index.html",location.href).href;});
   loadAdminData();
 }
