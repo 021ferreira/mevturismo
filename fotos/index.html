@@ -1,5 +1,90 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103d4a"><meta name="description" content="Fotos e momentos das viagens da MEV Turismo."><title>Fotos | MEV Turismo</title><link rel="icon" type="image/png" href="../branding/logo2.png"><link rel="stylesheet" href="../style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"></head>
-<body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><img class="logo-color" src="../branding/logo3.png" alt="MEV Turismo"><img class="logo-white" src="../branding/logow3.png" alt="MEV Turismo"></a><button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button><nav class="nav" aria-label="Navegação principal"><a href="/#excursões">Excursões</a><a href="/sobre/">A MEV</a><a href="/relatos/">Relatos</a><a href="/fotos/" aria-current="page">Fotos</a><a href="/login.html" data-account-link>Entrar</a><a href="/#contato" class="nav-cta">Fale conosco <span></span></a></nav></div></header>
-<main><section class="section destinations gallery-page"><div class="wrap"><div class="section-top"><span class="section-kicker">MOMENTOS MEV</span><span class="section-index">FOTOS E EXPERIÊNCIAS</span></div><div class="section-heading"><h2>Momentos que viram <em>memórias.</em></h2><p>Um registro das viagens, dos destinos e das experiências compartilhadas.</p></div><p class="trip-load-status" id="gallery-status">Carregando fotos...</p><div class="gallery-grid" id="gallery-grid"></div><div class="excursions-empty" id="gallery-empty" hidden><span class="form-kicker">GALERIA MEV</span><h3>Novas fotos em breve.</h3><p>Estamos preparando uma seleção de momentos das nossas viagens.</p></div></div></section></main>
-<footer class="site-footer"><div class="wrap footer-inner"><a href="/" class="footer-logo"><img src="../branding/logow3.png" alt="MEV Turismo"></a><span>© <span id="year"></span> MEV Turismo. Todos os direitos reservados.</span><a href="/">Página inicial</a><nav class="footer-legal" aria-label="Informações legais"><a href="/privacidade/">Política de Privacidade</a><a href="/cancelamento/">Política de Cancelamento</a></nav></div></footer><script src="../script.js"></script><script type="module" src="../js/fotos.js"></script></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d4a">
+  <meta name="description" content="Fotos e momentos das viagens da MEV Turismo.">
+  <title>Fotos | MEV Turismo</title>
+  <link rel="icon" type="image/png" href="../branding/logo2.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img class="logo-color" src="../branding/logo3.png" alt="MEV Turismo">
+        <img class="logo-white" src="../branding/logow3.png" alt="MEV Turismo">
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="/#excursões">Excursões</a>
+        <a href="/sobre/">A MEV</a>
+        <a href="/relatos/">Relatos</a>
+        <a href="/fotos/" aria-current="page">Fotos</a>
+        <a href="/login.html" data-account-link>Entrar</a>
+        <a href="/#contato" class="nav-cta">Fale conosco <span></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section destinations gallery-page">
+      <div class="wrap">
+        <div class="section-top">
+          <span class="section-kicker">MOMENTOS MEV</span>
+          <span class="section-index">FOTOS E EXPERIÊNCIAS</span>
+        </div>
+        <div class="section-heading">
+          <h2>Momentos que viram <em>memórias.</em></h2>
+          <p>Um registro das viagens, dos destinos e das experiências compartilhadas.</p>
+        </div>
+        <p class="trip-load-status" id="gallery-status">Carregando fotos...</p>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="excursions-empty" id="gallery-empty" hidden>
+          <span class="form-kicker">GALERIA MEV</span>
+          <h3>Novas fotos em breve.</h3>
+          <p>Estamos preparando uma seleção de momentos das nossas viagens.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Visualização de foto" aria-hidden="true" hidden>
+    <button class="gallery-lightbox-close" id="gallery-lightbox-close" type="button" aria-label="Fechar visualização">×</button>
+    <button class="gallery-lightbox-arrow gallery-lightbox-prev" id="gallery-lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
+    <figure class="gallery-lightbox-figure">
+      <img id="gallery-lightbox-image" alt="">
+      <figcaption id="gallery-lightbox-caption"></figcaption>
+    </figure>
+    <button class="gallery-lightbox-arrow gallery-lightbox-next" id="gallery-lightbox-next" type="button" aria-label="Próxima foto">›</button>
+    <span class="gallery-lightbox-counter" id="gallery-lightbox-counter" aria-live="polite"></span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="/" class="footer-logo">
+        <img src="../branding/logow3.png" alt="MEV Turismo">
+      </a>
+      <span>© <span id="year"></span> MEV Turismo. Todos os direitos reservados.</span>
+      <a href="/">Página inicial</a>
+      <nav class="footer-legal" aria-label="Informações legais">
+        <a href="/privacidade/">Política de Privacidade</a>
+        <a href="/cancelamento/">Política de Cancelamento</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script type="module" src="../js/fotos.js"></script>
+</body>
+</html>
