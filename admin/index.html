@@ -1,41 +1,365 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103d4a"><title>Administração | MEV Turismo</title><link rel="stylesheet" href="../style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"></head>
-<body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="../index.html"><img class="logo-color" src="../branding/logo3.png" alt="MEV Turismo"><img class="logo-white" src="../branding/logow3.png" alt="MEV Turismo"></a><div class="account-header-actions"><a class="text-link" href="../index.html">Ver site</a><button class="text-button" id="admin-signout">Sair</button></div></div></header>
-<main class="account-shell account-wide"><div class="account-intro"><span class="section-kicker">PAINEL INTERNO</span><h1>Administração</h1><p>Cadastre viagens e passeios, organize saídas e acompanhe reservas.</p></div>
-<section class="account-panel admin-form-panel"><h2 id="trip-form-title">Cadastrar nova viagem</h2><form id="trip-form" class="data-form admin-form"><input type="hidden" name="departure_id"><div class="admin-form-grid"><label>Nome da viagem<input name="title" required maxlength="120" placeholder="Ex.: Final de semana em Arraial"></label><label>Identificador (slug)<input name="slug" placeholder="final-de-semana-arraial"></label><label>Categoria<select name="category" required><option value="excursao">Excursão</option><option value="viagem">Viagem</option><option value="passeio">Passeio</option></select></label><label>Destino<input name="destination" required placeholder="Arraial do Cabo - RJ"></label><label>Duração<input name="duration_label" placeholder="Bate e volta , 1 dia"></label><label>Status<select name="status"><option value="draft">Rascunho</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></label></div>
-<label>Descrição<textarea name="description" rows="3" placeholder="Informe os detalhes do passeio, incluindo programação e serviços."></textarea></label>
-<div class="admin-form-grid"><label>Data e horário de saída<input name="departure_at" type="datetime-local" required></label><label>Data e horário de retorno<input name="return_at" type="datetime-local"></label><label>Valor por pessoa (R$)<input name="price" type="number" min="0" step="0.01" required></label><label>Quantidade de vagas<input name="capacity" type="number" min="1" step="1" value="40" required></label></div>
-<label>Local de embarque<input name="meeting_point" placeholder="Ex.: Campo Grande - RJ"></label><label>Imagem de capa<input name="cover_file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Ou URL de imagem (opcional)<input name="cover_image_url" type="url" placeholder="https://..."></label>
-<div class="trip-art-tools">
-  <div class="trip-art-heading"><div><span class="section-kicker">DIVULGAÇÃO</span><h3>Artes para Instagram</h3><p>Use a foto de capa, o destino e os dados da saída para montar as peças automaticamente.</p></div></div>
-  <button class="button button-dark" type="button" id="generate-trip-art">Criar imagens para Instagram</button>
-  <p class="trip-art-hint">Gere uma arte para o feed (4:5) e outra para os stories (9:16). Depois, baixe cada imagem em PNG.</p>
-  <div class="trip-art-previews" id="trip-art-previews" hidden>
-    <article class="trip-art-preview"><div class="trip-art-canvas-wrap feed"><canvas id="trip-art-feed" width="1080" height="1350"></canvas></div><div class="trip-art-preview-footer"><strong>Feed: 1080 × 1350</strong><button class="text-button" type="button" id="download-trip-art-feed">Baixar PNG</button></div></article>
-    <article class="trip-art-preview"><div class="trip-art-canvas-wrap story"><canvas id="trip-art-story" width="1080" height="1920"></canvas></div><div class="trip-art-preview-footer"><strong>Story: 1080 × 1920</strong><button class="text-button" type="button" id="download-trip-art-story">Baixar PNG</button></div></article>
-  </div>
-  <p class="form-message" id="trip-art-message" hidden></p>
-</div>
-<div class="form-actions"><button class="button button-dark" type="submit">Salvar viagem</button><button class="text-button" type="button" id="reset-trip-form">Limpar formulário</button></div><p class="form-message" id="admin-message" hidden></p></form></section>
-<section class="account-panel"><h2>Viagens cadastradas</h2><div id="admin-trip-list" class="stack-list">Carregando...</div></section>
-<section class="account-panel"><h2>Reservas recebidas</h2><div id="admin-booking-list" class="stack-list">Carregando...</div></section>
-
-<section class="account-panel testimonial-admin-panel">
-  <h2>Relatos de clientes</h2>
-  <p class="admin-management-description">Cadastre relatos da equipe ou revise os enviados pelos clientes. Apenas os aprovados aparecem no site.</p>
-  <form id="admin-testimonial-form" class="data-form admin-form">
-    <input type="hidden" name="testimonial_id">
-    <div class="admin-form-grid">
-      <label>Nome do cliente<input name="customer_name" required maxlength="100" placeholder="Nome que aparecerá no site"></label>
-      <label>Avaliação<select name="rating" required><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select></label>
-      <label>Status<select name="status"><option value="approved">Aprovado</option><option value="pending">Aguardando aprovação</option><option value="rejected">Não aprovado</option></select></label>
-      <label>Foto (opcional)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
-    </div>
-    <label>Relato<textarea name="content" rows="4" minlength="10" maxlength="1200" required placeholder="Escreva o relato do cliente."></textarea></label>
-    <div class="form-actions"><button class="button button-dark" type="submit">Salvar relato</button><button class="text-button" type="button" id="reset-testimonial-form">Limpar formulário</button></div>
-    <p class="form-message" id="admin-testimonial-message" hidden></p>
-  </form>
-  <div id="admin-testimonial-list" class="stack-list">Carregando relatos...</div>
-</section>
-
-<section class="account-panel super-admin-panel" id="admin-management-panel" hidden><span class="section-kicker">ACESSO RESTRITO , SUPERADMINISTRADOR</span><h2>Adicionar administrador</h2><p class="admin-management-description">Informe o e-mail que a pessoa já utiliza na MEV Turismo. Ela precisa ter criado a conta e confirmado o endereço antes de receber o acesso.</p><form id="admin-add-form" class="data-form admin-add-form"><label for="new-admin-email">E-mail vinculado à conta<input id="new-admin-email" name="email" type="email" autocomplete="email" required placeholder="nome@email.com"></label><div class="form-actions"><button class="button button-dark" type="submit">Adicionar administrador</button></div><p class="form-message" id="admin-management-message" hidden></p></form></section></main><script type="module" src="../js/admin.js"></script></body></html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#103d4a">
+    <title>
+      Administração | MEV Turismo
+    </title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html">
+          <img class="logo-color" src="../branding/logo3.png" alt="MEV Turismo">
+          <img class="logo-white" src="../branding/logow3.png" alt="MEV Turismo">
+        </a>
+        <div class="account-header-actions">
+          <a class="text-link" href="../index.html">
+            Ver site
+          </a>
+          <button class="text-button" id="admin-signout">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="account-shell account-wide">
+      <div class="account-intro">
+        <span class="section-kicker">
+          PAINEL INTERNO
+        </span>
+        <h1>
+          Administração
+        </h1>
+        <p>
+          Cadastre viagens e passeios, organize saídas e acompanhe reservas.
+        </p>
+      </div>
+      <section class="account-panel gallery-admin-panel">
+        <span class="section-kicker">
+          CONTEÚDO DO SITE
+        </span>
+        <h2>
+          Adicionar fotos à galeria
+        </h2>
+        <p class="admin-management-description">
+          Envie uma imagem, escreva a legenda que aparecerá abaixo dela e escolha se deseja publicá-la agora.
+        </p>
+        <form id="gallery-admin-form" class="data-form admin-form">
+          <input type="hidden" name="photo_id">
+          <div class="admin-form-grid">
+            <label>
+              Foto
+              <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+            </label>
+            <label>
+              Ordem de exibição
+              <input name="position" type="number" min="0" step="1" value="0">
+            </label>
+            <label>
+              Visibilidade
+              <select name="is_published">
+                <option value="true">
+                  Publicada
+                </option>
+                <option value="false">
+                  Rascunho
+                </option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Legenda
+            <textarea name="caption" rows="2" maxlength="300" placeholder="Escreva uma legenda para esta foto...">
+            </textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button button-dark" type="submit">
+              Adicionar foto
+            </button>
+            <button class="text-button" type="button" id="reset-gallery-form">
+              Limpar
+            </button>
+          </div>
+          <p class="form-message" id="gallery-admin-message" hidden>
+          </p>
+        </form>
+        <div id="admin-gallery-list" class="stack-list">
+          Carregando fotos...
+        </div>
+      </section>
+      <section class="account-panel admin-form-panel">
+        <h2 id="trip-form-title">
+          Cadastrar nova viagem
+        </h2>
+        <form id="trip-form" class="data-form admin-form">
+          <input type="hidden" name="departure_id">
+          <div class="admin-form-grid">
+            <label>
+              Nome da viagem
+              <input name="title" required maxlength="120" placeholder="Ex.: Final de semana em Arraial">
+            </label>
+            <label>
+              Identificador (slug)
+              <input name="slug" placeholder="final-de-semana-arraial">
+            </label>
+            <label>
+              Categoria
+              <select name="category" required>
+                <option value="excursao">
+                  Excursão
+                </option>
+                <option value="viagem">
+                  Viagem
+                </option>
+                <option value="passeio">
+                  Passeio
+                </option>
+              </select>
+            </label>
+            <label>
+              Destino
+              <input name="destination" required placeholder="Arraial do Cabo - RJ">
+            </label>
+            <label>
+              Duração
+              <input name="duration_label" placeholder="Bate e volta , 1 dia">
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="draft">
+                  Rascunho
+                </option>
+                <option value="published">
+                  Publicado
+                </option>
+                <option value="archived">
+                  Arquivado
+                </option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Descrição
+            <textarea name="description" rows="3" placeholder="Informe os detalhes do passeio, incluindo programação e serviços.">
+            </textarea>
+          </label>
+          <div class="admin-form-grid">
+            <label>
+              Data e horário de saída
+              <input name="departure_at" type="datetime-local" required>
+            </label>
+            <label>
+              Data e horário de retorno
+              <input name="return_at" type="datetime-local">
+            </label>
+            <label>
+              Valor por pessoa (R$)
+              <input name="price" type="number" min="0" step="0.01" required>
+            </label>
+            <label>
+              Quantidade de vagas
+              <input name="capacity" type="number" min="1" step="1" value="40" required>
+            </label>
+          </div>
+          <label>
+            Local de embarque
+            <input name="meeting_point" placeholder="Ex.: Campo Grande - RJ">
+          </label>
+          <label>
+            Imagem de capa
+            <input name="cover_file" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <label>
+            Ou URL de imagem (opcional)
+            <input name="cover_image_url" type="url" placeholder="https://...">
+          </label>
+          <div class="trip-art-tools">
+            <div class="trip-art-heading">
+              <div>
+                <span class="section-kicker">
+                  DIVULGAÇÃO
+                </span>
+                <h3>
+                  Artes para Instagram
+                </h3>
+                <p>
+                  Use a foto de capa, o destino e os dados da saída para montar as peças automaticamente.
+                </p>
+              </div>
+            </div>
+            <button class="button button-dark" type="button" id="generate-trip-art">
+              Criar imagens para Instagram
+            </button>
+            <p class="trip-art-hint">
+              Gere uma arte para o feed (4:5) e outra para os stories (9:16). Depois, baixe cada imagem em PNG.
+            </p>
+            <div class="trip-art-previews" id="trip-art-previews" hidden>
+              <article class="trip-art-preview">
+                <div class="trip-art-canvas-wrap feed">
+                  <canvas id="trip-art-feed" width="1080" height="1350">
+                  </canvas>
+                </div>
+                <div class="trip-art-preview-footer">
+                  <strong>
+                    Feed: 1080 × 1350
+                  </strong>
+                  <button class="text-button" type="button" id="download-trip-art-feed">
+                    Baixar PNG
+                  </button>
+                </div>
+              </article>
+              <article class="trip-art-preview">
+                <div class="trip-art-canvas-wrap story">
+                  <canvas id="trip-art-story" width="1080" height="1920">
+                  </canvas>
+                </div>
+                <div class="trip-art-preview-footer">
+                  <strong>
+                    Story: 1080 × 1920
+                  </strong>
+                  <button class="text-button" type="button" id="download-trip-art-story">
+                    Baixar PNG
+                  </button>
+                </div>
+              </article>
+            </div>
+            <p class="form-message" id="trip-art-message" hidden>
+            </p>
+          </div>
+          <div class="form-actions">
+            <button class="button button-dark" type="submit">
+              Salvar viagem
+            </button>
+            <button class="text-button" type="button" id="reset-trip-form">
+              Limpar formulário
+            </button>
+          </div>
+          <p class="form-message" id="admin-message" hidden>
+          </p>
+        </form>
+      </section>
+      <section class="account-panel">
+        <h2>
+          Viagens cadastradas
+        </h2>
+        <div id="admin-trip-list" class="stack-list">
+          Carregando...
+        </div>
+      </section>
+      <section class="account-panel">
+        <h2>
+          Reservas recebidas
+        </h2>
+        <div id="admin-booking-list" class="stack-list">
+          Carregando...
+        </div>
+      </section>
+      <section class="account-panel testimonial-admin-panel">
+        <h2>
+          Relatos de clientes
+        </h2>
+        <p class="admin-management-description">
+          Cadastre relatos da equipe ou revise os enviados pelos clientes. Apenas os aprovados aparecem no site.
+        </p>
+        <form id="admin-testimonial-form" class="data-form admin-form">
+          <input type="hidden" name="testimonial_id">
+          <div class="admin-form-grid">
+            <label>
+              Nome do cliente
+              <input name="customer_name" required maxlength="100" placeholder="Nome que aparecerá no site">
+            </label>
+            <label>
+              Avaliação
+              <select name="rating" required>
+                <option value="5">
+                  5 estrelas
+                </option>
+                <option value="4">
+                  4 estrelas
+                </option>
+                <option value="3">
+                  3 estrelas
+                </option>
+                <option value="2">
+                  2 estrelas
+                </option>
+                <option value="1">
+                  1 estrela
+                </option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="approved">
+                  Aprovado
+                </option>
+                <option value="pending">
+                  Aguardando aprovação
+                </option>
+                <option value="rejected">
+                  Não aprovado
+                </option>
+              </select>
+            </label>
+            <label>
+              Foto (opcional)
+              <input name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            </label>
+          </div>
+          <label>
+            Relato
+            <textarea name="content" rows="4" minlength="10" maxlength="1200" required placeholder="Escreva o relato do cliente.">
+            </textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button button-dark" type="submit">
+              Salvar relato
+            </button>
+            <button class="text-button" type="button" id="reset-testimonial-form">
+              Limpar formulário
+            </button>
+          </div>
+          <p class="form-message" id="admin-testimonial-message" hidden>
+          </p>
+        </form>
+        <div id="admin-testimonial-list" class="stack-list">
+          Carregando relatos...
+        </div>
+      </section>
+      <section class="account-panel super-admin-panel" id="admin-management-panel" hidden>
+        <span class="section-kicker">
+          ACESSO RESTRITO , SUPERADMINISTRADOR
+        </span>
+        <h2>
+          Adicionar administrador
+        </h2>
+        <p class="admin-management-description">
+          Informe o e-mail que a pessoa já utiliza na MEV Turismo. Ela precisa ter criado a conta e confirmado o endereço antes de receber o acesso.
+        </p>
+        <form id="admin-add-form" class="data-form admin-add-form">
+          <label for="new-admin-email">
+            E-mail vinculado à conta
+            <input id="new-admin-email" name="email" type="email" autocomplete="email" required placeholder="nome@email.com">
+          </label>
+          <div class="form-actions">
+            <button class="button button-dark" type="submit">
+              Adicionar administrador
+            </button>
+          </div>
+          <p class="form-message" id="admin-management-message" hidden>
+          </p>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="../js/admin.js">
+    </script>
+  </body>
+</html>
