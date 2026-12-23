@@ -4,10 +4,10 @@ const form = document.querySelector("#admin-login-form");
 const message = document.querySelector("#admin-login-message");
 const button = document.querySelector("#admin-login-submit");
 const params = new URLSearchParams(location.search);
-const allowedRoutes = new Set(["/dashboard", "/viagens", "/reservas", "/relatos", "/galeria", "/configuracoes"]);
-const requestedNext = params.get("next") || "/dashboard";
+const allowedRoutes = new Set(["/dashboardadm", "/viagensadm", "/reservasadm", "/relatosadm", "/galeriaadm", "/configuracoesadm"]);
+const requestedNext = params.get("next") || "/dashboardadm";
 const nextPath = requestedNext.split("?")[0];
-const next = allowedRoutes.has(nextPath) ? requestedNext : "/dashboard";
+const next = allowedRoutes.has(nextPath) ? requestedNext : "/dashboardadm";
 
 const { data: { user: existingUser } } = await supabase.auth.getUser();
 if (existingUser && ["admin", "super_admin"].includes(existingUser.app_metadata?.role)) {
