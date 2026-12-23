@@ -8,40 +8,71 @@
       Administração | MEV Turismo
     </title>
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="/admin/admin.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body>
-    <header class="site-header">
+  <body class="admin-body">
+    <header class="site-header admin-topbar">
       <div class="wrap header-inner">
-        <a class="brand" href="../index.html">
+        <a class="brand" href="/dashboard">
           <img class="logo-color" src="../branding/logo3.png" alt="MEV Turismo">
           <img class="logo-white" src="../branding/logow3.png" alt="MEV Turismo">
         </a>
         <div class="account-header-actions">
-          <a class="text-link" href="../index.html">
+          <a class="text-link" href="https://mevturismo.com.br" target="_blank" rel="noopener">
             Ver site
           </a>
+          <button class="theme-toggle" type="button" id="admin-theme-toggle" aria-label="Alternar tema"><span class="theme-icon">◐</span></button>
           <button class="text-button" id="admin-signout">
             Sair
           </button>
         </div>
       </div>
     </header>
-    <main class="account-shell account-wide">
+    <main class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-heading"><span>MEV TURISMO</span><strong>Central administrativa</strong></div>
+        <nav class="admin-navigation" aria-label="Navegação administrativa">
+          <a class="admin-nav-link" href="/dashboard" data-page-link="dashboard"><span class="admin-nav-icon">⌂</span>Visão geral</a>
+          <a class="admin-nav-link" href="/viagens" data-page-link="viagens"><span class="admin-nav-icon">✦</span>Viagens</a>
+          <a class="admin-nav-link" href="/reservas" data-page-link="reservas"><span class="admin-nav-icon">▤</span>Reservas</a>
+          <a class="admin-nav-link" href="/relatos" data-page-link="relatos"><span class="admin-nav-icon">◌</span>Relatos</a>
+          <a class="admin-nav-link" href="/galeria" data-page-link="galeria"><span class="admin-nav-icon">▧</span>Galeria</a>
+          <a class="admin-nav-link" href="/configuracoes" data-page-link="configuracoes"><span class="admin-nav-icon">⚙</span>Configurações</a>
+        </nav>
+        <div class="admin-sidebar-footer"><span>MEV Turismo</span><small>Área restrita</small></div>
+      </aside>
+      <div class="admin-workspace">
+        <div class="account-shell account-wide">
       <div class="account-intro">
         <span class="section-kicker">
           PAINEL INTERNO
         </span>
-        <h1>
-          Administração
+        <h1 id="admin-page-heading">
+          Visão geral
         </h1>
         <p>
-          Cadastre viagens e passeios, organize saídas e acompanhe reservas.
+          Acompanhe a operação da MEV Turismo em um só lugar.
         </p>
       </div>
       
-      <section class="account-panel admin-form-panel">
+      <section class="admin-page" data-admin-page="dashboard">
+        <div class="admin-welcome-row">
+          <div><span class="section-kicker">RESUMO DA OPERAÇÃO</span><h2>Bem-vindo ao painel</h2><p>Gerencie o conteúdo e acompanhe as atividades da empresa.</p></div>
+          <a class="button button-dark" href="/viagens">Cadastrar viagem</a>
+        </div>
+        <div class="admin-stats-grid">
+          <article class="admin-stat-card"><span>Viagens cadastradas</span><strong id="dashboard-trip-count">—</strong><small>Todos os registros</small></article>
+          <article class="admin-stat-card"><span>Reservas recebidas</span><strong id="dashboard-booking-count">—</strong><small>Todos os pedidos</small></article>
+          <article class="admin-stat-card"><span>Reservas pendentes</span><strong id="dashboard-pending-count">—</strong><small>Aguardando confirmação</small></article>
+        </div>
+        <div class="admin-dashboard-grid">
+          <section class="account-panel admin-shortcuts"><span class="section-kicker">ACESSO RÁPIDO</span><h2>Gerenciar conteúdo</h2><a href="/viagens">Viagens e saídas <span>→</span></a><a href="/reservas">Reservas de clientes <span>→</span></a><a href="/relatos">Relatos e avaliações <span>→</span></a><a href="/galeria">Fotos da galeria <span>→</span></a></section>
+          <section class="account-panel admin-note"><span class="section-kicker">MEV TURISMO</span><h2>Seu espaço de trabalho</h2><p>As alterações feitas aqui são refletidas no site público conforme as regras de publicação de cada conteúdo.</p><a class="text-link" href="https://mevturismo.com.br" target="_blank" rel="noopener">Abrir site público</a></section>
+        </div>
+      </section>
+      <section class="account-panel admin-form-panel admin-page" data-admin-page="viagens">
         <h2 id="trip-form-title">
           Cadastrar nova viagem
         </h2>
@@ -193,7 +224,7 @@
           </p>
         </form>
       </section>
-      <section class="account-panel">
+      <section class="account-panel admin-page" data-admin-page="viagens">
         <h2>
           Viagens cadastradas
         </h2>
@@ -201,7 +232,7 @@
           Carregando...
         </div>
       </section>
-      <section class="account-panel">
+      <section class="account-panel admin-page" data-admin-page="reservas">
         <h2>
           Reservas recebidas
         </h2>
@@ -209,7 +240,7 @@
           Carregando...
         </div>
       </section>
-      <section class="account-panel testimonial-admin-panel">
+      <section class="account-panel testimonial-admin-panel admin-page" data-admin-page="relatos">
         <h2>
           Relatos de clientes
         </h2>
@@ -282,7 +313,7 @@
           Carregando relatos...
         </div>
       </section>
-      <section class="account-panel gallery-admin-panel">
+      <section class="account-panel gallery-admin-panel admin-page" data-admin-page="galeria">
         <span class="section-kicker">
           CONTEÚDO DO SITE
         </span>
@@ -335,7 +366,7 @@
           Carregando fotos...
         </div>
       </section>
-      <section class="account-panel super-admin-panel" id="admin-management-panel" hidden>
+      <section class="account-panel super-admin-panel admin-page" id="admin-management-panel" data-admin-page="configuracoes" hidden>
         <span class="section-kicker">
           ACESSO RESTRITO · SUPERADMINISTRADOR
         </span>
@@ -359,6 +390,8 @@
           </p>
         </form>
       </section>
+        </div>
+      </div>
     </main>
     <script type="module" src="../js/admin.js">
     </script>
