@@ -1,26 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "admin.mev-turismo.vercel.app"
-        }
-      ],
-      "destination": "/admin/login.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "admin.mevturismo.com.br"
-        }
-      ],
-      "destination": "/admin/login.html"
-    },
-    {
       "source": "/login",
       "has": [
         {
@@ -179,6 +159,30 @@
         }
       ],
       "destination": "/admin/:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/login.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/login.html",
+      "permanent": false
     }
   ]
 }
