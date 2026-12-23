@@ -1,12 +1,84 @@
 {
   "rewrites": [
-    { "source": "/login", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/login.html" },
-    { "source": "/dashboard", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/index.html" },
-    { "source": "/viagens", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/index.html" },
-    { "source": "/reservas", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/index.html" },
-    { "source": "/relatos", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/index.html" },
-    { "source": "/galeria", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/index.html" },
-    { "source": "/configuracoes", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/index.html" },
-    { "source": "/", "has": [{ "type": "host", "value": "admin.mevturismo.com.br" }], "destination": "/admin/index.html" }
+    {
+      "source": "/login",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/login.html"
+    },
+    {
+      "source": "/dashboard",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/viagens",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/reservas",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/relatos",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/galeria",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/configuracoes",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/:path*"
+    }
   ]
 }
