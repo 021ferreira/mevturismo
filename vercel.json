@@ -79,6 +79,86 @@
         }
       ],
       "destination": "/admin/:path*"
+    },
+    {
+      "source": "/login",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/login.html"
+    },
+    {
+      "source": "/dashboard",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/viagens",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/reservas",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/relatos",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/galeria",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/configuracoes",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mev-turismo.vercel.app"
+        }
+      ],
+      "destination": "/admin/:path*"
     }
   ]
 }
