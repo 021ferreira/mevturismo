@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.mevturismo.com.br"
+        }
+      ],
+      "destination": "/admin/index.html"
+    }
+  ]
+}
