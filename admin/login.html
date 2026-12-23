@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b2c36">
+    <title>Acesso administrativo | MEV Turismo</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="/admin/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="admin-body admin-login-body">
+    <main class="admin-login-layout">
+      <section class="admin-login-brand">
+        <a href="https://mevturismo.com.br" aria-label="MEV Turismo, site público"><img src="/branding/logow3.png" alt="MEV Turismo"></a>
+        <span>MEV TURISMO · CENTRAL ADMINISTRATIVA</span>
+        <h1>Organize cada detalhe da próxima experiência.</h1>
+        <p>Um espaço exclusivo para a equipe MEV Turismo.</p>
+      </section>
+      <section class="admin-login-panel">
+        <span class="section-kicker">ACESSO RESTRITO</span>
+        <h2>Entrar no painel</h2>
+        <p>Use seu e-mail e senha de administrador.</p>
+        <form id="admin-login-form" class="data-form">
+          <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+          <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-dark" id="admin-login-submit" type="submit">Entrar</button>
+          <p class="form-message" id="admin-login-message" hidden></p>
+        </form>
+        <a class="admin-login-back" href="https://mevturismo.com.br">Voltar ao site público</a>
+      </section>
+    </main>
+    <script type="module" src="/admin/admin-login.js"></script>
+  </body>
+</html>
