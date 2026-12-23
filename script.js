@@ -2,16 +2,36 @@ const WHATSAPP_NUMBER = "5521997944651";
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".nav");
 
+function setMenuOpen(open) {
+  if (!menuButton || !navigation) return;
+
+  navigation.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+
 menuButton?.addEventListener("click", () => {
-  const opened = navigation.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(opened));
-  menuButton.setAttribute("aria-label", opened ? "Fechar menu" : "Abrir menu");
+  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+  setMenuOpen(!isOpen);
 });
-navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  navigation.classList.remove("open");
-  menuButton?.setAttribute("aria-expanded", "false");
-  menuButton?.setAttribute("aria-label", "Abrir menu");
-}));
+
+navigation?.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => setMenuOpen(false));
+});
+
+document.addEventListener("click", event => {
+  if (!navigation?.classList.contains("open")) return;
+  if (navigation.contains(event.target) || menuButton?.contains(event.target)) return;
+  setMenuOpen(false);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") setMenuOpen(false);
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 1050) setMenuOpen(false);
+});
 
 const yearElement = document.querySelector("#year");
 if (yearElement) yearElement.textContent = new Date().getFullYear();
