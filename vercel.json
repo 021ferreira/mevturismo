@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/login",
+      "source": "/loginadm",
       "has": [
         {
           "type": "host",
@@ -11,7 +11,7 @@
       "destination": "/admin/login.html"
     },
     {
-      "source": "/dashboard",
+      "source": "/dashboardadm",
       "has": [
         {
           "type": "host",
@@ -21,7 +21,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/viagens",
+      "source": "/viagensadm",
       "has": [
         {
           "type": "host",
@@ -31,7 +31,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/reservas",
+      "source": "/reservasadm",
       "has": [
         {
           "type": "host",
@@ -41,7 +41,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/relatos",
+      "source": "/relatosadm",
       "has": [
         {
           "type": "host",
@@ -51,7 +51,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/galeria",
+      "source": "/galeriaadm",
       "has": [
         {
           "type": "host",
@@ -61,7 +61,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/configuracoes",
+      "source": "/configuracoesadm",
       "has": [
         {
           "type": "host",
@@ -81,7 +81,7 @@
       "destination": "/admin/:path*"
     },
     {
-      "source": "/login",
+      "source": "/loginadm",
       "has": [
         {
           "type": "host",
@@ -91,7 +91,7 @@
       "destination": "/admin/login.html"
     },
     {
-      "source": "/dashboard",
+      "source": "/dashboardadm",
       "has": [
         {
           "type": "host",
@@ -101,7 +101,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/viagens",
+      "source": "/viagensadm",
       "has": [
         {
           "type": "host",
@@ -111,7 +111,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/reservas",
+      "source": "/reservasadm",
       "has": [
         {
           "type": "host",
@@ -121,7 +121,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/relatos",
+      "source": "/relatosadm",
       "has": [
         {
           "type": "host",
@@ -131,7 +131,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/galeria",
+      "source": "/galeriaadm",
       "has": [
         {
           "type": "host",
@@ -141,7 +141,7 @@
       "destination": "/admin/index.html"
     },
     {
-      "source": "/configuracoes",
+      "source": "/configuracoesadm",
       "has": [
         {
           "type": "host",
