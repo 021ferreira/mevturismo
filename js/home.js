@@ -26,7 +26,7 @@ function renderTrip(trip, user) {
       <div class="trip-card-body">
         <span class="trip-destination">${escapeHTML(trip.destination)}</span>
         <h3>${escapeHTML(trip.title)}</h3>
-        <p>${escapeHTML(trip.description || "Consulte as informações deste passeio com a M&V Turismo.")}</p>
+        <p>${escapeHTML(trip.description || "Consulte as informações deste passeio com a MEV Turismo.")}</p>
         ${trip.duration_label ? `<small class="trip-duration">${escapeHTML(trip.duration_label)}</small>` : ""}
         <div class="trip-departures">${departureMarkup || '<p class="no-departure">Novas datas em breve. Consulte a equipe.</p>'}</div>
       </div>
@@ -93,6 +93,7 @@ function renderTestimonial(item) {
 }
 
 async function loadTestimonials() {
+  if (!testimonialsGrid || !testimonialsStatus || !testimonialsEmpty) return;
   const [{data: {user}}, {data, error}] = await Promise.all([
     supabase.auth.getUser(),
     supabase.from("testimonials").select("id,customer_name,content,rating,photo_url,created_at").eq("status","approved").order("created_at",{ascending:false})
