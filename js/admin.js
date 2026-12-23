@@ -119,7 +119,7 @@ if (user) {
     ctx.fillStyle = "rgba(255,255,255,.13)";
     ctx.strokeStyle = "rgba(255,255,255,.34)";
     ctx.lineWidth = 2;
-    const pillText = "M&V TURISMO  ·  VIAGENS & EXPERIÊNCIAS";
+    const pillText = "MEV TURISMO  ·  VIAGENS & EXPERIÊNCIAS";
     ctx.font = "700 23px Figtree, Arial, sans-serif";
     const pillWidth = ctx.measureText(pillText).width + 48;
     ctx.beginPath();
