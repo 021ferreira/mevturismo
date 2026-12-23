@@ -2,7 +2,7 @@ import { supabase, money, dateTime, requireAdmin, showMessage, escapeHTML } from
 
 const user = await requireAdmin();
 if (user) {
-  const pageMap = {"/":"dashboard","/dashboard":"dashboard","/viagens":"viagens","/reservas":"reservas","/relatos":"relatos","/galeria":"galeria","/configuracoes":"configuracoes"};
+  const pageMap = {"/":"dashboard","/dashboardadm":"dashboard","/viagensadm":"viagens","/reservasadm":"reservas","/relatosadm":"relatos","/galeriaadm":"galeria","/configuracoesadm":"configuracoes"};
   const currentPage = pageMap[location.pathname] || "dashboard";
   document.querySelectorAll("[data-admin-page]").forEach(section => { section.hidden = section.dataset.adminPage !== currentPage; });
   document.querySelectorAll("[data-page-link]").forEach(link => link.classList.toggle("is-active", link.dataset.pageLink === currentPage));
@@ -24,7 +24,7 @@ if (user) {
   if (!isSuperAdmin) {
     settingsLink?.remove();
     if (currentPage === "configuracoes") {
-      location.replace("/dashboard");
+      location.replace("/dashboardadm");
     }
   }
   if (superAdminPanel) superAdminPanel.hidden = !isSuperAdmin || currentPage !== "configuracoes";
@@ -562,6 +562,6 @@ if (user) {
   });
   loadAdminGallery();
 
-  document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href="/login";});
+  document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href="/loginadm";});
   loadAdminData();
 }
