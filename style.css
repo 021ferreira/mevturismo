@@ -843,3 +843,95 @@ body[data-theme="dark"] .site-header .brand img.logo-color {
 body[data-theme="dark"] .site-header .brand img.logo-white {
   display: block;
 }
+
+
+/* Menu responsivo: posicionamento e interação consistentes em iPad e celulares */
+@media (max-width: 1050px) {
+  .site-header {
+    position: sticky;
+    z-index: 100;
+  }
+
+  .site-header .header-inner {
+    position: relative;
+    overflow: visible;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .site-header .menu-toggle span {
+    display: block;
+    flex: 0 0 auto;
+    pointer-events: none;
+  }
+
+  .site-header .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 101;
+    display: none;
+    width: 100%;
+    max-height: min(72vh, 620px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    border: 1px solid var(--glass-border);
+    border-top: 0;
+    border-radius: 0 0 20px 20px;
+    background: rgba(248, 250, 247, .98);
+    box-shadow: 0 18px 35px rgba(16, 54, 65, .16);
+    -webkit-overflow-scrolling: touch;
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+
+  .site-header .nav.open {
+    display: flex;
+  }
+
+  .site-header .nav > a {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    white-space: normal;
+  }
+
+  body[data-theme="dark"] .site-header .nav {
+    background: rgba(7, 28, 37, .98) !important;
+    border-color: rgba(220, 238, 240, .16) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header .nav {
+    top: 100%;
+    left: -2px;
+    right: -2px;
+    width: calc(100% + 4px);
+  }
+
+  .site-header .menu-toggle {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+}
