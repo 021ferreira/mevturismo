@@ -19,7 +19,16 @@ if (user) {
   });
 
   const superAdminPanel = document.querySelector("#admin-management-panel");
-  if (user.app_metadata?.role === "super_admin" && superAdminPanel) {
+  const isSuperAdmin = user.app_metadata?.role === "super_admin";
+  const settingsLink = document.querySelector('[data-page-link="configuracoes"]');
+  if (!isSuperAdmin) {
+    settingsLink?.remove();
+    if (currentPage === "configuracoes") {
+      location.replace("/dashboard");
+    }
+  }
+  if (superAdminPanel) superAdminPanel.hidden = !isSuperAdmin || currentPage !== "configuracoes";
+  if (isSuperAdmin && superAdminPanel) {
     superAdminPanel.hidden = false;
     const adminAddForm = document.querySelector("#admin-add-form");
     const adminManagementMessage = document.querySelector("#admin-management-message");
