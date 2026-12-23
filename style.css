@@ -825,3 +825,21 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Exibe somente a versão correta da marca conforme o tema */
+.site-header .brand img.logo-color {
+  display: block;
+}
+
+.site-header .brand img.logo-white {
+  display: none;
+}
+
+body[data-theme="dark"] .site-header .brand img.logo-color {
+  display: none;
+}
+
+body[data-theme="dark"] .site-header .brand img.logo-white {
+  display: block;
+}
