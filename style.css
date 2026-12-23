@@ -794,9 +794,10 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 520px) {
+  .header-inner { gap: 8px; }
   .site-header { height: 82px; }
   .nav { top: 82px; left: -2px; right: -2px; }
-  .brand img { width: 178px; max-height: 68px; }
+  .brand img { width: min(178px, 48vw); max-height: 68px; }
   .theme-toggle, .menu-toggle { width: 42px; height: 42px; flex-basis: 42px; }
   .theme-toggle { margin-right: 8px; }
   .hero-layout { padding-block: 66px 34px; }
