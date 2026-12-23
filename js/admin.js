@@ -2,6 +2,22 @@ import { supabase, money, dateTime, requireAdmin, showMessage, escapeHTML } from
 
 const user = await requireAdmin();
 if (user) {
+  const pageMap = {"/":"dashboard","/dashboard":"dashboard","/viagens":"viagens","/reservas":"reservas","/relatos":"relatos","/galeria":"galeria","/configuracoes":"configuracoes"};
+  const currentPage = pageMap[location.pathname] || "dashboard";
+  document.querySelectorAll("[data-admin-page]").forEach(section => { section.hidden = section.dataset.adminPage !== currentPage; });
+  document.querySelectorAll("[data-page-link]").forEach(link => link.classList.toggle("is-active", link.dataset.pageLink === currentPage));
+  const pageTitles = {dashboard:"Visão geral",viagens:"Viagens",reservas:"Reservas",relatos:"Relatos de clientes",galeria:"Galeria",configuracoes:"Configurações"};
+  const heading = document.querySelector("#admin-page-heading");
+  if (heading) heading.textContent = pageTitles[currentPage] || "Visão geral";
+  const themeButton = document.querySelector("#admin-theme-toggle");
+  const savedTheme = localStorage.getItem("mev-admin-theme");
+  if (savedTheme === "dark") document.body.dataset.theme = "dark";
+  themeButton?.addEventListener("click", () => {
+    const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+    document.body.dataset.theme = nextTheme;
+    localStorage.setItem("mev-admin-theme", nextTheme);
+  });
+
   const superAdminPanel = document.querySelector("#admin-management-panel");
   if (user.app_metadata?.role === "super_admin" && superAdminPanel) {
     superAdminPanel.hidden = false;
@@ -254,6 +270,12 @@ if (user) {
     ]);
     if (tripError) showMessage(message,tripError.message,"error");
     if (bookingError) showMessage(message,bookingError.message,"error");
+    const tripCount = document.querySelector("#dashboard-trip-count");
+    const bookingCount = document.querySelector("#dashboard-booking-count");
+    const pendingCount = document.querySelector("#dashboard-pending-count");
+    if (tripCount) tripCount.textContent = String(trips?.length || 0);
+    if (bookingCount) bookingCount.textContent = String(bookings?.length || 0);
+    if (pendingCount) pendingCount.textContent = String((bookings || []).filter(item => item.status === "pending").length);
     list.innerHTML = (trips || []).map(trip => `
       <article class="admin-trip-row">
         <div><span class="trip-destination">${escapeHTML(trip.category)} · ${escapeHTML(trip.destination)}</span><h3>${escapeHTML(trip.title)}</h3>
@@ -531,6 +553,6 @@ if (user) {
   });
   loadAdminGallery();
 
-  document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href=new URL("../index.html",location.href).href;});
+  document.querySelector("#admin-signout").addEventListener("click", async()=>{await supabase.auth.signOut();location.href="/login";});
   loadAdminData();
 }
