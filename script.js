@@ -13,7 +13,8 @@ navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click",
   menuButton?.setAttribute("aria-label", "Abrir menu");
 }));
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+const yearElement = document.querySelector("#year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 const openWhatsApp = message => {
   const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
